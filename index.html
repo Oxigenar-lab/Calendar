@@ -2,1802 +2,852 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oxibot ADM — Faturamento &amp; Contratos</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMGUwZmYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNjQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iNjAiIHk9IjI4IiB3aWR0aD0iOCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiMwYTBlMWEiLz4KPGNpcmNsZSBjeD0iNjQiIGN5PSIyNCIgcj0iNyIgZmlsbD0iIzBhMGUxYSIvPgo8cmVjdCB4PSIzMiIgeT0iNDYiIHdpZHRoPSI2NCIgaGVpZ2h0PSI1MCIgcng9IjE2IiBmaWxsPSIjMGEwZTFhIi8+CjxjaXJjbGUgY3g9IjUyIiBjeT0iNzEiIHI9IjgiIGZpbGw9IiMwMGUwZmYiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSI3MSIgcj0iOCIgZmlsbD0iIzdjNWNmZiIvPgo8cmVjdCB4PSI0NiIgeT0iODgiIHdpZHRoPSIzNiIgaGVpZ2h0PSI3IiByeD0iMy41IiBmaWxsPSIjMDBlMGZmIiBvcGFjaXR5PSIwLjYiLz4KPHJlY3QgeD0iMjAiIHk9IjYwIiB3aWR0aD0iMTAiIGhlaWdodD0iMjIiIHJ4PSI1IiBmaWxsPSIjMGEwZTFhIi8+CjxyZWN0IHg9Ijk4IiB5PSI2MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIyIiByeD0iNSIgZmlsbD0iIzBhMGUxYSIvPgo8L3N2Zz4K">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<title>Calendário de Feriados por Loja — 2026/2027</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
   :root{
-    --bg:#080b14;
-    --bg-grid:#0d1220;
-    --navy:#101828;
-    --navy-deep:#060a12;
-    --teal:#00e0ff;
-    --teal-soft:rgba(0,224,255,.1);
-    --accent:#7c5cff;
-    --paper:#0a0e1a;
-    --card:#111827;
-    --ink:#e6edf5;
-    --ink-soft:#8b96ab;
-    --line:#1e293f;
-    --warn:#ffb020;
-    --warn-bg:rgba(255,176,32,.1);
+    --ink: #1B2420;
+    --paper: #F6F3EC;
+    --panel: #FFFFFF;
+    --teal: #1F4A44;
+    --teal-dark: #14332F;
+    --gold: #B8863B;
+    --sage: #7E9182;
+    --line: #DCD6C8;
+    --danger: #A6432F;
+    --radius: 10px;
   }
   *{box-sizing:border-box;}
-  html,body{height:100%; overflow:hidden;}
   body{
     margin:0;
-    font-family:'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background:
-      radial-gradient(circle at 15% 0%, rgba(0,224,255,.08), transparent 45%),
-      radial-gradient(circle at 85% 100%, rgba(124,92,255,.08), transparent 45%),
-      var(--bg);
-    color:var(--ink);
-    display:flex;
-    justify-content:center;
-    padding:0;
-  }
-  .card{
-    width:100%;
-    max-width:none;
-    height:100vh;
-    max-height:none;
     background:var(--paper);
-    border-radius:0;
-    box-shadow:none;
-    display:flex;
-    overflow:hidden;
-  }
-
-  /* ===== Sidebar ===== */
-  .sidebar{
-    width:240px;
-    flex-shrink:0;
-    background:var(--navy-deep);
-    color:#fff;
-    display:flex;
-    flex-direction:column;
-    padding:22px 0;
-    border-right:1px solid var(--line);
-  }
-  .sidebar-brand{
-    padding:0 18px 18px;
-    border-bottom:1px solid var(--line);
-    margin-bottom:14px;
-  }
-  .sidebar-brand img{
-    width:52px;height:52px;border-radius:50%;
-    display:block; margin-bottom:10px;
-    border:2px solid rgba(0,224,255,.35);
-    box-shadow:0 0 14px rgba(0,224,255,.4);
-  }
-  .sidebar-brand .name{
-    font-family:'Outfit', sans-serif;
-    font-size:.98rem; font-weight:700;
-    background:linear-gradient(90deg,#fff,var(--teal));
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
-  }
-  .sidebar-brand .role{font-size:.72rem; color:var(--ink-soft); margin-top:2px;}
-  .sidebar h2{
-    font-family:'Outfit', sans-serif;
-    font-size:.68rem;
-    text-transform:uppercase;
-    letter-spacing:.08em;
-    color:var(--teal);
-    margin:14px 18px 8px;
-    font-weight:600;
-  }
-  .sidebar-list{
-    overflow-y:auto;
-    flex:1;
-    min-height:0;
-    padding:0 10px;
-  }
-  .side-btn{
-    display:block;
-    width:100%;
-    text-align:left;
-    background:none;
-    border:none;
-    border-left:2px solid transparent;
-    color:var(--ink-soft);
-    padding:9px 10px;
-    border-radius:8px;
-    font-size:.79rem;
-    cursor:pointer;
-    margin-bottom:2px;
-    line-height:1.3;
-    transition:all .15s ease;
-  }
-  .side-btn:hover{background:var(--teal-soft); color:var(--ink); border-left:2px solid var(--teal);}
-  .side-btn.active{
-    background:var(--teal-soft);
     color:var(--ink);
-    border-left:2px solid var(--teal);
-    font-weight:600;
+    font-family:'Inter',sans-serif;
+    padding:32px 20px 80px;
   }
+  .wrap{max-width:980px;margin:0 auto;}
 
-  @media (max-width:640px){
-    .sidebar{
-      position:fixed;
-      left:0; top:0; bottom:0;
-      z-index:20;
-      transform:translateX(-100%);
-      transition:transform .25s ease;
-      box-shadow:10px 0 30px rgba(0,0,0,.5);
-    }
-    .sidebar.open{transform:translateX(0);}
-    .card{max-width:100%; height:100vh; max-height:none; border-radius:0;}
-    body{padding:0;}
-  }
-
-  /* ===== Chat column ===== */
-  .chat-col{
-    flex:1;
-    display:flex;
-    flex-direction:column;
-    min-width:0;
-    background:var(--paper);
-  }
   header{
-    background:linear-gradient(135deg, var(--navy) 0%, var(--navy-deep) 100%);
-    color:#fff;
-    padding:14px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:16px;
+    border-bottom:2px solid var(--teal);
+    padding-bottom:18px;
+    margin-bottom:20px;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--sage);
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:30px;
+    margin:0;
+    color:var(--teal-dark);
+    line-height:1.1;
+  }
+  .month-nav{
     display:flex;
     align-items:center;
-    gap:12px;
-    border-bottom:1px solid var(--teal);
-    box-shadow:0 1px 24px rgba(0,224,255,.25);
-    position:relative;
+    gap:10px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 6px 6px 16px;
   }
-  header::after{
-    content:"";
-    position:absolute;
-    left:0; right:0; bottom:-1px;
-    height:1px;
-    background:linear-gradient(90deg, transparent, var(--teal), var(--accent), transparent);
-  }
-  .menu-btn{
-    display:none;
-    background:var(--teal-soft);
-    border:1px solid rgba(0,224,255,.3);
-    color:var(--teal);
-    width:34px;height:34px;
-    border-radius:9px;
-    font-size:1rem;
+  .month-nav button{
+    border:none;
+    background:var(--teal);
+    color:#fff;
+    width:30px;height:30px;
+    border-radius:50%;
     cursor:pointer;
-    flex-shrink:0;
+    font-size:16px;
+    line-height:1;
   }
-  @media (max-width:640px){ .menu-btn{display:block;} }
-  .avatar-img{
-    width:42px;height:42px;
-    border-radius:50%;
-    border:2px solid rgba(0,224,255,.5);
-    box-shadow:0 0 12px rgba(0,224,255,.5);
-    flex-shrink:0;
-  }
-  .header-text{flex:1; min-width:0;}
-  header h1{
-    margin:0;
-    font-family:'Outfit', sans-serif;
-    font-size:1.2rem;
+  .month-nav button:hover{background:var(--teal-dark);}
+  .month-label{
+    font-family:'Fraunces',serif;
     font-weight:600;
-    background:linear-gradient(90deg,#fff,var(--teal));
-    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+    font-size:16px;
+    min-width:150px;
+    text-align:center;
   }
-  .status{
-    display:flex;align-items:center;gap:6px;
-    font-size:.78rem;
-    color:var(--ink-soft);
-    margin-top:2px;
-  }
-  .status .dot{width:7px;height:7px;border-radius:50%; background:var(--teal); box-shadow:0 0 6px var(--teal); display:inline-block;}
 
-  .messages{
-    flex:1;
-    overflow-y:auto;
-    padding:20px 20px 8px;
+  .toggle-bar{
     display:flex;
-    flex-direction:column;
-    gap:2px;
-    background-color:var(--paper);
-    background-image:
-      radial-gradient(circle at 10% 15%, rgba(0,224,255,.05) 0, rgba(0,224,255,.05) 4px, transparent 5px),
-      radial-gradient(circle at 70% 8%, rgba(124,92,255,.05) 0, rgba(124,92,255,.05) 5px, transparent 6px),
-      radial-gradient(circle at 85% 60%, rgba(0,224,255,.05) 0, rgba(0,224,255,.05) 3px, transparent 4px),
-      radial-gradient(circle at 25% 75%, rgba(124,92,255,.05) 0, rgba(124,92,255,.05) 4px, transparent 5px),
-      radial-gradient(circle at 50% 40%, rgba(0,224,255,.04) 0, rgba(0,224,255,.04) 3px, transparent 4px),
-      radial-gradient(circle at 5% 55%, rgba(124,92,255,.05) 0, rgba(124,92,255,.05) 4px, transparent 5px);
-    background-size:170px 170px;
-    background-repeat:repeat;
+    align-items:center;
+    gap:10px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px 16px;
+    margin-bottom:20px;
+    font-size:13px;
+    flex-wrap:wrap;
   }
-  .row{display:flex; align-items:flex-end; gap:8px; margin:7px 0;}
-  .row.user{justify-content:flex-end;}
-  .row .mini-avatar{
-    width:28px;height:28px;
-    border-radius:50%;
-    flex-shrink:0;
-    border:1.5px solid var(--navy-deep);
-    box-shadow:0 0 8px rgba(0,224,255,.4);
-  }
-  .row.miss .mini-avatar{filter:saturate(.4) hue-rotate(-25deg);}
-  .bubble-wrap{display:flex; flex-direction:column; max-width:76%;}
-  .row.user .bubble-wrap{align-items:flex-end;}
-  .bubble{
-    padding:12px 15px;
-    border-radius:17px;
-    font-size:.91rem;
+  .toggle-bar input{width:16px;height:16px;}
+  .toggle-bar label{cursor:pointer;}
+  .toggle-bar .hint{color:var(--sage);font-size:12px;}
+
+  .notice{
+    background:#FBF3E3;
+    border:1px solid #E9D6A8;
+    border-radius:var(--radius);
+    padding:14px 18px;
+    font-size:13px;
+    color:#6b5220;
+    margin-bottom:20px;
     line-height:1.55;
   }
-  .row.bot .bubble{background:var(--card); border:1px solid var(--line); border-bottom-left-radius:5px; box-shadow:0 2px 10px rgba(0,0,0,.35);}
-  .row.miss .bubble{background:#1a0f16; border:1px solid #4a1f2c; color:#ff8fa3; border-bottom-left-radius:5px;}
-  .row.user .bubble{background:linear-gradient(135deg, var(--teal), var(--accent)); color:#04101a; font-weight:500; border-bottom-right-radius:5px; box-shadow:0 2px 10px rgba(0,224,255,.25);}
-  .timestamp{font-size:.68rem; color:var(--ink-soft); margin-top:4px; padding:0 4px;}
+  .notice b{color:var(--gold);}
 
-  .bubble h3{margin:0 0 6px; font-family:'Outfit', sans-serif; font-size:.95rem; font-weight:600; color:var(--teal);}
-  .bubble ol, .bubble ul{margin:6px 0; padding-left:20px;}
-  .bubble .note{
-    margin-top:8px; padding:8px 10px;
-    background:var(--warn-bg); color:var(--warn);
-    border-radius:8px; font-size:.82rem;
-    border:1px solid rgba(255,176,32,.25);
+  .city-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:16px;
+    overflow:hidden;
   }
-  .bubble .tag, .bubble .rephrase-tag{
-    display:inline-block; font-size:.72rem; font-weight:700;
-    color:var(--teal); background:var(--teal-soft);
-    padding:2px 9px; border-radius:20px; margin-bottom:8px;
-    border:1px solid rgba(0,224,255,.3);
-  }
-  .bubble .fuzzy-note{
-    margin:0 0 8px;
-    font-size:.8rem;
-    font-style:italic;
-    color:var(--ink-soft);
-  }
-  .suggest-list{
+  .city-head{
     display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 20px;
+    background:linear-gradient(90deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color:#fff;
     flex-wrap:wrap;
-    gap:8px;
-    margin-top:10px;
+    gap:10px;
   }
-  .suggest-btn{
-    background:var(--teal-soft);
-    color:var(--teal);
-    border:1px solid rgba(0,224,255,.3);
-    border-radius:20px;
-    padding:7px 14px;
-    font-size:.8rem;
+  .city-name{
+    font-family:'Fraunces',serif;
+    font-size:18px;
     font-weight:600;
-    cursor:pointer;
-    font-family:inherit;
   }
-  .suggest-btn:hover{background:rgba(0,224,255,.2);}
-  .typing-row .bubble{display:flex; gap:4px; align-items:center; padding:12px 16px;}
-  .typing-dot{width:6px;height:6px;border-radius:50%; background:var(--teal); animation:blink 1.2s infinite ease-in-out;}
-  .typing-dot:nth-child(2){animation-delay:.2s;}
-  .typing-dot:nth-child(3){animation-delay:.4s;}
-  @keyframes blink{0%,80%,100%{opacity:.25;} 40%{opacity:1;}}
-
-  form{
-    display:flex; gap:8px;
-    padding:14px 18px;
-    border-top:1px solid var(--line);
-    background:var(--navy-deep);
+  .city-name .uf{
+    font-family:'Inter';
+    font-size:12px;
+    font-weight:500;
+    opacity:.75;
+    margin-left:6px;
   }
-  input[type=text]{
-    flex:1; border:1px solid var(--line); background:var(--card); color:var(--ink);
-    border-radius:22px; padding:11px 16px; font-size:.9rem; outline:none;
-  }
-  input[type=text]::placeholder{color:var(--ink-soft);}
-  input[type=text]:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,224,255,.15);}
-  button.send{
-    width:42px; height:42px; background:linear-gradient(135deg, var(--teal), var(--accent)); color:#04101a;
-    border:none; border-radius:50%; font-size:1.05rem; cursor:pointer; flex-shrink:0;
-    box-shadow:0 4px 14px rgba(0,224,255,.25);
-  }
-  button.send:hover{filter:brightness(1.1);}
-
-  .mini-calc{
-    margin-top:10px;
-    padding:12px;
-    background:var(--navy-deep);
-    border:1px solid var(--line);
-    border-radius:10px;
-  }
-  .mini-calc label{
-    display:block;
-    font-size:.78rem;
-    color:var(--ink-soft);
-    margin-bottom:10px;
-  }
-  .mini-calc label:last-of-type{margin-bottom:12px;}
-  .mini-calc input, .mini-calc select{
-    display:block;
-    width:100%;
-    margin-top:4px;
-    background:var(--card);
-    border:1px solid var(--line);
-    color:var(--ink);
-    border-radius:8px;
-    padding:8px 10px;
-    font-size:.85rem;
-    outline:none;
-    font-family:inherit;
-  }
-  .mini-calc input:focus, .mini-calc select:focus{border-color:var(--teal); box-shadow:0 0 0 3px rgba(0,224,255,.15);}
-  .mini-calc .calc-btn{
-    background:linear-gradient(135deg, var(--teal), var(--accent));
-    color:#04101a;
-    border:none;
-    border-radius:8px;
-    padding:9px 16px;
-    font-size:.83rem;
+  .stats{display:flex;gap:20px;}
+  .stat{text-align:right;}
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-size:21px;
     font-weight:700;
-    cursor:pointer;
-  }
-  .mini-calc .calc-btn:hover{filter:brightness(1.1);}
-  .mini-calc .calc-btn-secondary{
-    background:transparent;
-    color:var(--teal);
-    border:1px solid rgba(0,224,255,.3);
-    border-radius:8px;
-    padding:8px 14px;
-    font-size:.8rem;
-    font-weight:600;
-    cursor:pointer;
-    margin-right:8px;
-  }
-  .mini-calc .calc-btn-secondary:hover{background:var(--teal-soft);}
-  .mini-calc .vt-assinatura-pad{
     display:block;
+    line-height:1.1;
+  }
+  .stat .lbl{
+    font-size:9.5px;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    opacity:.85;
+  }
+  .stat.highlight .num{color:var(--gold);}
+
+  .city-body{padding:12px 20px 16px;}
+  .holiday-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 0;
+    border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .holiday-row:last-child{border-bottom:none;}
+  .holiday-row.facultativo{opacity:.62;}
+  .hdate{
+    font-weight:700;
+    min-width:120px;
+    color:var(--teal-dark);
+  }
+  .hdate .dow{
+    font-weight:500;
+    font-size:11px;
+    text-transform:capitalize;
+    color:var(--sage);
+    margin-left:4px;
+  }
+  .hdate .dow.sunday{
+    color:var(--danger);
+    font-weight:700;
+  }
+  .sunday-note{
+    font-size:10.5px;
+    color:var(--danger);
+    font-style:italic;
+    margin-left:6px;
+  }
+  .htag{
+    font-size:9.5px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    padding:2px 7px;
+    border-radius:999px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .htag.nacional{background:#E3DEC9;color:var(--teal-dark);}
+  .htag.estadual{background:#D9E6DD;color:var(--teal-dark);}
+  .htag.municipal{background:#F1E1C6;color:var(--gold);}
+  .htag.facultativo{background:#eee;color:#888;}
+  .hname{flex:1;}
+  .empty-holidays{
+    font-size:13px;color:var(--sage);font-style:italic;padding:6px 0;
+  }
+
+  footer{
+    text-align:center;
+    font-size:11.5px;
+    color:var(--sage);
+    margin-top:32px;
+    line-height:1.6;
+  }
+
+  .aviso-section{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-top:28px;
+  }
+  .aviso-section h2{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    color:var(--teal-dark);
+    margin:0 0 4px;
+  }
+  .aviso-section .sub{
+    font-size:12.5px;
+    color:var(--sage);
+    margin-bottom:14px;
+  }
+  .aviso-controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+    align-items:center;
+  }
+  .aviso-controls label{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--teal-dark);
+  }
+  .aviso-controls input[type="text"]{
+    font-family:'Inter';
+    font-size:13px;
+    padding:7px 10px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    flex:1;
+    min-width:160px;
+  }
+  #avisoText{
     width:100%;
-    max-width:300px;
-    height:120px;
-    background:#ffffff;
+    min-height:260px;
+    font-family:'Inter',monospace;
+    font-size:13.5px;
+    line-height:1.55;
+    padding:14px;
     border:1px solid var(--line);
     border-radius:8px;
-    margin-top:4px;
-    cursor:crosshair;
-    touch-action:none;
+    background:#FCFBF8;
+    color:var(--ink);
+    resize:vertical;
+    white-space:pre-wrap;
   }
-  .mini-calc .calc-error{
-    margin-top:8px;
-    color:#ff8fa3;
-    font-size:.82rem;
+  .btn-copy{
+    margin-top:10px;
+    font-family:'Inter';
+    font-size:13px;
+    font-weight:700;
+    padding:10px 20px;
+    border-radius:999px;
+    border:none;
+    background:var(--teal);
+    color:#fff;
+    cursor:pointer;
   }
-  .overlay{
-    display:none;
-    position:fixed; inset:0; background:rgba(0,0,0,.55); z-index:15;
+  .btn-copy:hover{background:var(--teal-dark);}
+  .btn-copy.copied{background:var(--gold);}
+
+  .tab-nav{
+    display:flex;
+    gap:4px;
+    margin-bottom:22px;
+    border-bottom:2px solid var(--line);
   }
-  .overlay.show{display:block;}
+  .tab-btn{
+    font-family:'Inter';
+    font-size:13.5px;
+    font-weight:700;
+    padding:10px 20px;
+    border:none;
+    background:none;
+    color:var(--sage);
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    margin-bottom:-2px;
+  }
+  .tab-btn.active{
+    color:var(--teal-dark);
+    border-bottom-color:var(--gold);
+  }
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  .source-group{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:14px;
+    padding:16px 20px;
+  }
+  .source-group h3{
+    font-family:'Fraunces',serif;
+    font-size:16px;
+    color:var(--teal-dark);
+    margin:0 0 4px;
+  }
+  .source-group .finding{
+    font-size:13px;
+    color:var(--ink);
+    margin-bottom:10px;
+    line-height:1.5;
+  }
+  .source-group ul{
+    margin:0;
+    padding-left:18px;
+  }
+  .source-group li{
+    font-size:12.5px;
+    margin-bottom:5px;
+    line-height:1.4;
+  }
+  .source-group a{
+    color:var(--teal);
+    text-decoration:none;
+  }
+  .source-group a:hover{text-decoration:underline;}
+  .source-tag{
+    display:inline-block;
+    font-size:9.5px;
+    text-transform:uppercase;
+    font-weight:700;
+    padding:1px 6px;
+    border-radius:999px;
+    background:#E3DEC9;
+    color:var(--teal-dark);
+    margin-right:6px;
+  }
+  .source-tag.oficial{background:#D9E6DD;}
+  .source-tag.pendente{background:#F1E1C6;color:var(--danger);}
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="overlay" id="overlay"></div>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-brand">
-      <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMGUwZmYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNjQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iNjAiIHk9IjI4IiB3aWR0aD0iOCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiMwYTBlMWEiLz4KPGNpcmNsZSBjeD0iNjQiIGN5PSIyNCIgcj0iNyIgZmlsbD0iIzBhMGUxYSIvPgo8cmVjdCB4PSIzMiIgeT0iNDYiIHdpZHRoPSI2NCIgaGVpZ2h0PSI1MCIgcng9IjE2IiBmaWxsPSIjMGEwZTFhIi8+CjxjaXJjbGUgY3g9IjUyIiBjeT0iNzEiIHI9IjgiIGZpbGw9IiMwMGUwZmYiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSI3MSIgcj0iOCIgZmlsbD0iIzdjNWNmZiIvPgo8cmVjdCB4PSI0NiIgeT0iODgiIHdpZHRoPSIzNiIgaGVpZ2h0PSI3IiByeD0iMy41IiBmaWxsPSIjMDBlMGZmIiBvcGFjaXR5PSIwLjYiLz4KPHJlY3QgeD0iMjAiIHk9IjYwIiB3aWR0aD0iMTAiIGhlaWdodD0iMjIiIHJ4PSI1IiBmaWxsPSIjMGEwZTFhIi8+CjxyZWN0IHg9Ijk4IiB5PSI2MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIyIiByeD0iNSIgZmlsbD0iIzBhMGUxYSIvPgo8L3N2Zz4K" alt="Oxibot ADM">
-      <div class="name">Oxibot ADM</div>
-      <div class="role">Faturamento &amp; Contratos</div>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="eyebrow">Vale-transporte · controle mensal · dados reais 2026/2027</div>
+      <h1>Feriados por Loja</h1>
     </div>
-    <div class="sidebar-list" id="topicsInner"></div>
-  </aside>
+    <div class="month-nav">
+      <button onclick="changeMonth(-1)">‹</button>
+      <div class="month-label" id="monthLabel">—</div>
+      <button onclick="changeMonth(1)">›</button>
+    </div>
+  </header>
 
-  <div class="chat-col">
-    <header>
-      <button class="menu-btn" id="menuBtn" type="button">☰</button>
-      <img class="avatar-img" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KPGRlZnM+CjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwMGUwZmYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjN2M1Y2ZmIi8+CjwvbGluZWFyR3JhZGllbnQ+CjwvZGVmcz4KPGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNjQiIGZpbGw9InVybCgjZykiLz4KPHJlY3QgeD0iNjAiIHk9IjI4IiB3aWR0aD0iOCIgaGVpZ2h0PSIxOCIgcng9IjQiIGZpbGw9IiMwYTBlMWEiLz4KPGNpcmNsZSBjeD0iNjQiIGN5PSIyNCIgcj0iNyIgZmlsbD0iIzBhMGUxYSIvPgo8cmVjdCB4PSIzMiIgeT0iNDYiIHdpZHRoPSI2NCIgaGVpZ2h0PSI1MCIgcng9IjE2IiBmaWxsPSIjMGEwZTFhIi8+CjxjaXJjbGUgY3g9IjUyIiBjeT0iNzEiIHI9IjgiIGZpbGw9IiMwMGUwZmYiLz4KPGNpcmNsZSBjeD0iNzYiIGN5PSI3MSIgcj0iOCIgZmlsbD0iIzdjNWNmZiIvPgo8cmVjdCB4PSI0NiIgeT0iODgiIHdpZHRoPSIzNiIgaGVpZ2h0PSI3IiByeD0iMy41IiBmaWxsPSIjMDBlMGZmIiBvcGFjaXR5PSIwLjYiLz4KPHJlY3QgeD0iMjAiIHk9IjYwIiB3aWR0aD0iMTAiIGhlaWdodD0iMjIiIHJ4PSI1IiBmaWxsPSIjMGEwZTFhIi8+CjxyZWN0IHg9Ijk4IiB5PSI2MCIgd2lkdGg9IjEwIiBoZWlnaHQ9IjIyIiByeD0iNSIgZmlsbD0iIzBhMGUxYSIvPgo8L3N2Zz4K" alt="Oxibot ADM">
-      <div class="header-text">
-        <h1>Oxibot ADM</h1>
-        <div class="status"><span class="dot"></span> online · Faturamento, contratos e movimentações no Sankhya</div>
-      </div>
-    </header>
-
-    <div class="messages" id="messages"></div>
-
-    <form id="form">
-      <input type="text" id="input" placeholder="Digite sua dúvida..." autocomplete="off">
-      <button class="send" type="submit" aria-label="Enviar">➤</button>
-    </form>
+  <div class="tab-nav">
+    <button class="tab-btn active" id="tabBtnCalendario" onclick="switchTab('calendario')">Calendário</button>
+    <button class="tab-btn" id="tabBtnFontes" onclick="switchTab('fontes')">Fontes da pesquisa</button>
   </div>
+
+  <div class="tab-panel active" id="tabCalendario">
+
+  <div class="toggle-bar">
+    <input type="checkbox" id="considerFacultativo" onchange="render()">
+    <label for="considerFacultativo">Considerar Carnaval e Corpus Christi (quando "ponto facultativo") como feriado pago</label>
+    <span class="hint">Nas cidades sem lei própria, isso é decisão da empresa</span>
+  </div>
+
+  <div class="notice">
+    <b>Cobertura:</b> 2026 e 2027, feriados nacionais + estaduais + municipais pesquisados oficialmente para as 12 cidades. Itens marcados <b>"facultativo"</b> não são obrigatórios para o setor privado — contam ou não a critério da empresa (use o botão acima). A partir de 2028, ou se alguma prefeitura decretar algo novo, me avise para eu atualizar este arquivo.
+  </div>
+
+  <div id="citiesContainer"></div>
+
+  <div class="aviso-section">
+    <h2>Aviso para WhatsApp</h2>
+    <div class="sub">Gerado automaticamente a partir do mês selecionado acima. Edite o texto à vontade antes de copiar.</div>
+    <div class="aviso-controls">
+      <label>Prazo de envio (texto livre):</label>
+      <input type="text" id="prazoInput" value="até segunda-feira pela manhã (31/08)" oninput="render()">
+    </div>
+    <textarea id="avisoText" readonly></textarea>
+    <br>
+    <button class="btn-copy" id="copyBtn" onclick="copyAviso()">Copiar aviso</button>
+  </div>
+
+  </div>
+
+  <div class="tab-panel" id="tabFontes">
+    <div class="notice">
+      <b>Como usar esta aba:</b> cada bloco abaixo mostra o que foi confirmado e os links exatos consultados (pesquisa feita em agosto de 2026). Itens com a tag <span class="source-tag pendente">pendente</span> têm fontes divergentes entre si — indicados para confirmação direta com a prefeitura antes de tratar como certeza absoluta.
+    </div>
+
+    <div class="source-group">
+      <h3>Feriados nacionais (2026 e 2027)</h3>
+      <div class="finding">Datas fixas e móveis (Carnaval, Sexta-feira Santa, Corpus Christi) calculadas a partir da Páscoa e conferidas em múltiplas fontes independentes.</div>
+      <ul>
+        <li><a href="https://www.anbima.com.br/feriados/fer_nacionais/2026.asp" target="_blank">ANBIMA — Feriados nacionais 2026</a></li>
+        <li><a href="https://www.anbima.com.br/feriados/fer_nacionais/2027.asp" target="_blank">ANBIMA — Feriados nacionais 2027</a></li>
+        <li><a href="https://www.santander.com.br/blog/feriados-2026" target="_blank">Santander — Feriados 2026</a></li>
+        <li><a href="https://calendario2027brasil.com/" target="_blank">Calendário 2027 Brasil — cálculo da Páscoa/Carnaval/Corpus Christi</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Rio de Janeiro (estado) — Corpus Christi e Carnaval</h3>
+      <div class="finding">Lei estadual 11.002/2025 tornou o Corpus Christi feriado estadual a partir de 2026 (primeiro estado do Brasil a fazer isso). Lei 5.243/2008 já tornava a terça-feira de Carnaval feriado estadual.</div>
+      <ul>
+        <li><a href="https://www.alerj.rj.gov.br/Visualizar/Noticia/80212" target="_blank">ALERJ — aprovação da Lei 11.002/2025 (Corpus Christi)</a></li>
+        <li><a href="https://diariodorio.com/corpus-christi-sera-feriado-no-rio-de-janeiro-em-2026/" target="_blank">Diário do Rio de Janeiro — confirmação para 2026</a></li>
+        <li><a href="https://www.calendarr.com/brasil/feriados-no-rio-de-janeiro/" target="_blank">Calendarr — base legal (Lei 1271/1988 São Sebastião, Lei 5243/2008 Carnaval, Lei 5198/2008 São Jorge)</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Rio de Janeiro (cidade)</h3>
+      <div class="finding">Único feriado municipal: São Sebastião (20/01), padroeiro. Aniversário da cidade (1º de março) <b>não é feriado</b> — falta lei municipal regulamentando.</div>
+      <ul>
+        <li><a href="https://calendario.online/feriados-rio-de-janeiro-rj.html" target="_blank">Calendário Online — confirma que 1º de março não é feriado</a></li>
+        <li><a href="https://www.calendarr.com/brasil/feriados-no-rio-de-janeiro/" target="_blank">Calendarr — Lei 1271/1988 (São Sebastião)</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Niterói</h3>
+      <div class="finding">Dois feriados municipais: São João (24/06, padroeiro) e Aniversário de Niterói (22/11), pela Lei Municipal 2.142/2004.</div>
+      <ul>
+        <li><a href="https://consultaniteroi.siscam.com.br/Download.aspx?id=72043" target="_blank">Câmara de Niterói — texto de lei municipal</a></li>
+        <li><a href="https://www.queroferiado.com.br/feriados/rio-de-janeiro/niteroi" target="_blank">Quero Feriado — Niterói 2026</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Nova Iguaçu</h3>
+      <div class="finding">Feriado municipal: Santo Antônio (13/06), padroeiro do município.</div>
+      <ul>
+        <li><a href="https://www.sis.sindconir.org.br/feriados.php" target="_blank">Sindicato do Comércio de Nova Iguaçu — lista de feriados da região</a></li>
+        <li><a href="https://www.coren-rj.org.br/feriados-municipais-nova-iguacu-e-volta-redonda/" target="_blank">COREN-RJ — confirmação de fechamento em 13/06</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Volta Redonda</h3>
+      <div class="finding">Feriado municipal confirmado: Santo Antônio (13/06), Lei 5.484/2018. O "aniversário da cidade" (17/07) tem fontes divergentes — uma notícia recente (jul/2026) afirma que virou feriado oficial, mas um agregador de calendários afirma que falta lei específica. <span class="source-tag pendente">pendente</span> — recomendo confirmar direto com a Prefeitura de Volta Redonda ou o Sicomércio-VR antes de tratar 17/07 como feriado certo.</div>
+      <ul>
+        <li><a href="https://sapl.voltaredonda.rj.leg.br/norma/4025" target="_blank">Câmara de Volta Redonda — Lei 5.484/2018 (Santo Antônio)</a></li>
+        <li><a href="https://fatopaulista.com.br/feriado-volta-redonda-17-julho/" target="_blank">Notícia (jul/2026) — afirma que 17/07 é feriado oficial</a></li>
+        <li><a href="https://calendario.online/feriados-volta-redonda-rj.html" target="_blank">Calendário Online — afirma que 17/07 NÃO é feriado (sem lei)</a></li>
+        <li><a href="https://www.sicomerciovr.com.br/feriados/" target="_blank">Sicomércio-VR — calendário oficial do comércio local</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>São Paulo (estado e cidade)</h3>
+      <div class="finding">Estadual: 9 de julho, Revolução Constitucionalista de 1932 (Lei Estadual 9.497/1997). Municipal: 25 de janeiro, aniversário da cidade. Corpus Christi é feriado municipal por lei própria da capital paulista.</div>
+      <ul>
+        <li><a href="https://www.al.sp.gov.br/documentacao/estudos-e-manuais/feriado-9-julho/" target="_blank">Assembleia Legislativa de SP — Lei 9.497/1997</a></li>
+        <li><a href="https://www.cnnbrasil.com.br/nacional/sudeste/sp/por-que-9-de-julho-e-feriado-em-sp-entenda-data-comemorativa/" target="_blank">CNN Brasil — contexto histórico e legal</a></li>
+        <li><a href="https://www.nsctotal.com.br/cotidiano/quando-cai-corpus-christi-em-2027-feriado" target="_blank">NSC Total — confirma lei municipal de Corpus Christi em São Paulo capital</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Guarulhos</h3>
+      <div class="finding">Feriado municipal: 8 de dezembro — coincide o aniversário da cidade com o Dia de Nossa Senhora da Imaculada Conceição.</div>
+      <ul>
+        <li><a href="https://online.crcsp.org.br/portal/noticias/noticia.asp?c=10323" target="_blank">CRCSP (fonte: Folha de S.Paulo) — calendário de feriados municipais SP 2026</a></li>
+        <li><a href="https://istoedinheiro.com.br/por-que-8-de-dezembro-e-feriado-em-parte-do-brasil" target="_blank">IstoÉ Dinheiro — lista de capitais/cidades com feriado em 8/12</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Osasco</h3>
+      <div class="finding">Dois feriados municipais: Emancipação de Osasco (19/02) e Santo Antônio, padroeiro (13/06).</div>
+      <ul>
+        <li><a href="https://online.crcsp.org.br/portal/noticias/noticia.asp?c=10323" target="_blank">CRCSP (fonte: Folha de S.Paulo) — calendário de feriados municipais SP 2026</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>São Caetano do Sul</h3>
+      <div class="finding">Feriado municipal: aniversário da cidade em 28 de julho.</div>
+      <ul>
+        <li><a href="https://www.saocaetanodosul.sp.gov.br/feriados/5" target="_blank">Prefeitura de São Caetano do Sul — página oficial de decretos de feriados</a></li>
+        <li><a href="https://www.iferiados.com.br/feriados/2026/regionais/sp/sao-caetano-do-sul" target="_blank">iFeriados — calendário 2026</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Minas Gerais (estado) e Belo Horizonte</h3>
+      <div class="finding">MG não tem feriado estadual extra (Tiradentes já é a Data Magna). Belo Horizonte tem dois feriados municipais: Assunção de Nossa Senhora (15/08) e Imaculada Conceição (08/12), pela Lei Municipal 1.327/1967 — além de Corpus Christi por legislação municipal própria. <b>O aniversário da cidade (12/12) não é feriado</b> — foi intencionalmente mantido como dia útil desde 1967 para não ter duas folgas próximas ao dia 8.</div>
+      <ul>
+        <li><a href="https://www.agenciaminas.mg.gov.br/noticia/governo-de-minas-publica-calendario-de-feriados-e-pontos-facultativos-para-reparticoes-publicas-estaduais-em-2026" target="_blank">Agência Minas Gerais — calendário oficial 2026</a></li>
+        <li><a href="https://blog.feriados.com.br/belo-horizonte-decreto-dos-feriados-municipais/" target="_blank">Feriados.com.br — Lei Municipal 1.327/1967</a></li>
+        <li><a href="https://www.buritisjuntos.com.br/dicas-e-noticias/belo-horizonte/lazer/feriado-em-bh" target="_blank">Buritis Juntos — explica por que 12/12 não é feriado</a></li>
+        <li><a href="https://moonbh.com.br/bh-news/2026/05/26/belo-horizonte-calendario-feriados-2026/" target="_blank">Moon BH — confirma Corpus Christi como feriado municipal em BH</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Juiz de Fora</h3>
+      <div class="finding">Feriado municipal: Santo Antônio (13/06), padroeiro. O aniversário da cidade (31/05) <b>não é feriado</b>.</div>
+      <ul>
+        <li><a href="https://calendario.online/feriados-juiz-de-fora-mg.html" target="_blank">Calendário Online — confirma que 31/05 não é feriado</a></li>
+        <li><a href="https://feriados.site/mg/juiz-de-fora/" target="_blank">Feriados.site — calendário detalhado 2026</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Rio Grande do Sul (estado) e Porto Alegre</h3>
+      <div class="finding">Estadual: 20 de setembro, Data Magna / Dia do Gaúcho (Lei 2.072/1953). Municipal Porto Alegre: N. Sra. dos Navegantes e Iemanjá (02/02) e Corpus Christi — ambos confirmados pelo decreto estadual anual. <b>O aniversário de Porto Alegre não é feriado</b> (confirmado pela própria Prefeitura).</div>
+      <ul>
+        <li><a href="https://www.diariooficial.rs.gov.br/materia?id=939277" target="_blank">Diário Oficial do RS — decreto estadual com feriados municipais de Porto Alegre</a></li>
+        <li><a href="https://prefeitura.poa.br/gcs/noticias/aniversario-de-porto-alegre-nao-e-feriado-municipal" target="_blank">Prefeitura de Porto Alegre — nota oficial "aniversário não é feriado"</a></li>
+        <li><a href="https://leisestaduais.com.br/rs/lei-ordinaria-n-2072-1953-rio-grande-do-sul-declara-feriado-estadual-o-dia-20-de-setembro" target="_blank">Lei Estadual 2.072/1953 (Dia do Gaúcho)</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Paraná (estado) e Curitiba</h3>
+      <div class="finding">PR não tem feriado civil estadual — a Lei 4.658/1962 (19/12) foi revogada em 2014, virando só ponto facultativo do serviço público, sem efeito no setor privado. Curitiba tem um feriado municipal: Nossa Senhora da Luz dos Pinhais, padroeira (08/09) — o aniversário da cidade (29/03) <b>não é feriado</b>.</div>
+      <ul>
+        <li><a href="https://www.assembleia.pr.leg.br/comunicacao/noticias/atualizando-projeto-que-define-que-o-dia-19-de-dezembro-nao-e-feriado-civil-ja-foi-convertido-em-lei" target="_blank">Assembleia Legislativa do PR — revogação do feriado de 19/12</a></li>
+        <li><a href="https://www.gazetadopovo.com.br/parana/aniversario-de-curitiba-nao-e-feriado-cidade-nao-e-unica-a-ignorar-data-de-fundacao/" target="_blank">Gazeta do Povo — por que o aniversário de Curitiba não é feriado</a></li>
+        <li><a href="https://diariodefoz.com/porque-o-aniversario-nao-e-feriado-em-curitiba/" target="_blank">Diário de Foz — base legal dos 4 feriados de Curitiba (padroeira, Corpus Christi, Sexta-feira Santa)</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Bahia (estado) e Salvador</h3>
+      <div class="finding">Estadual: 2 de julho, Independência da Bahia (Lei Federal 9.093/1995, que autoriza cada estado a fixar sua Data Magna). Municipal Salvador: São João (24/06) e N. Sra. da Conceição da Praia (08/12), padroeira, pela Lei Municipal 1.997/1967 — que também inclui Corpus Christi.</div>
+      <ul>
+        <li><a href="https://www.contabeis.com.br/forum/departamento-pessoal-e-rh/74824/feriado-de-2-de-julho-bahia/" target="_blank">Fórum Contábeis — base legal completa (nacional/estadual/municipal Salvador)</a></li>
+        <li><a href="https://feriados.site/ba/salvador/" target="_blank">Feriados.site — calendário detalhado com Lei Municipal 1.997/1967</a></li>
+        <li><a href="https://www.prefeituradesalvador.org/feriados-em-salvador-ba-2026-veja-data-e-dia-da-semana-de-todos/" target="_blank">Prefeitura de Salvador — calendário 2026</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    Sábado conta como dia útil · Domingos não contam · Feriados obrigatórios não contam<br>
+    Pesquisa realizada em agosto de 2026 — consulte a aba "Fontes da pesquisa" para todos os links
+  </footer>
 </div>
 
 <script>
-const KNOWLEDGE_BASE = [
-  {
-    id: "transferencias-700-701",
-    title: "Transferências no Sankhya (TOP 700 x TOP 701)",
-    keywords: ["transferencia","transferência","top 700","top 701","transferir equipamento",
-      "movimentacao interna","movimentação interna","entre unidades","entre locais","matriz domiciliar"],
-    html: `
-      <span class="tag">Transferências — Sankhya</span>
-      <h3>TOP 700 x TOP 701</h3>
-      <p>Existem duas TOPs para transferência de equipamentos:</p>
-      <ul>
-        <li><b>TOP 700 – Transferência entre Locais:</b> usada quando os dois locais são tratados pelo sistema como a <b>mesma unidade</b>, mesmo sendo endereços físicos diferentes.<br>
-          Exemplos: Matriz VR ↔ Domiciliar RJ · Matriz VR ↔ Domiciliar VR · Matriz VR ↔ Assistência Técnica.</li>
-        <li><b>TOP 701 – Transferência entre Unidades:</b> usada quando os locais são unidades distintas no sistema.<br>
-          Exemplos: Matriz SP ↔ Domiciliar SP · Domiciliar SP ↔ Matriz SP.</li>
-      </ul>
-      <h3>Passo a passo (Portal de Movimentações Internas)</h3>
-      <ol>
-        <li>Clicar em "+" → selecionar <b>701 – Transferência entre empresas</b>.</li>
-        <li>Aba <b>Cabeçalho</b>: preencher Empresa Origem, Empresa Destino, Série da nota (sempre 01), Natureza (produto de locação / venda / conserto) e Centro de Resultado (unidade que está enviando).</li>
-        <li>Dar o check.</li>
-        <li>Aba <b>Itens</b>: inserir produto, quantidade, local origem e local destino.</li>
-        <li>Dar o check.</li>
-        <li>Clicar em número de série e selecioná-lo.</li>
-        <li>Fechar a tela e dar o check.</li>
-        <li>Confirmar a nota.</li>
-      </ol>
-      <p><b>Se for TOP 700:</b> no cabeçalho, todas as empresas ficam com o código 1 <i>(Matriz Oxigenar) ou 10 (Matriz Pulmonair)</i> — a diferença entre origem e destino é definida só na aba Itens. O restante do passo a passo segue igual.</p>
-      <div class="note">Sempre que houver transferência de itens de venda da Matriz para o Carro Domiciliar (inclusive Pulmonair), é obrigatório emitir também uma Nota Fiscal adicional pela TOP 2525 — pergunte sobre "remessa para venda domiciliar" para ver esse passo a passo.</div>
-    `
-  },
-  {
-    id: "remessa-venda-domiciliar-2525",
-    title: "Remessa para Venda Domiciliar (TOP 2525)",
-    keywords: ["top 2525","remessa","venda domiciliar","nota fiscal adicional","carro domiciliar",
-      "representante domiciliar","nota para o representante"],
-    html: `
-      <span class="tag">Faturamento</span>
-      <h3>Remessa para Venda Domiciliar — TOP 2525</h3>
-      <p>Obrigatória sempre que um item de venda for transferido da Matriz para o Carro Domiciliar (vale também para Domiciliares da Pulmonair).</p>
-      <h3>Aba Cabeçalho</h3>
-      <ul>
-        <li>Série: 1</li>
-        <li>Parceiro: Matriz</li>
-        <li>Empresa: Matriz</li>
-        <li>Tipo de Negociação: não alterar</li>
-        <li>Centro de Resultado: Matriz Oxigenar</li>
-        <li>Vendedor: vendedor vinculado à Loja Matriz</li>
-      </ul>
-      <div class="note">No campo Observações, registrar nome completo e CPF do Representante do Atendimento Domiciliar.</div>
-      <h3>Aba Itens</h3>
-      <ol>
-        <li>Inserir o item a transferir, quantidade e local de origem = Domiciliar específico.</li>
-        <li>Informar número de série/lote e confirmar a Nota Fiscal.</li>
-        <li>Salvar a NF em PDF e enviar ao representante que solicitou.</li>
-      </ol>
-      <div class="note">O representante só pode transitar com os equipamentos/acessórios de posse dessa NF — em caso de fiscalização (blitz), ela comprova a autorização de transporte.</div>
-    `
-  },
-  {
-    id: "venda-scooters-cadeiras-11011",
-    title: "Venda de Scooters/Cadeiras (TOP 11011)",
-    keywords: ["scooter","cadeira de rodas","top 11011","isencao","isenção pis cofins","venda de cadeira"],
-    html: `
-      <span class="tag">Faturamento</span>
-      <h3>Venda de Scooters e Cadeiras — TOP 11011</h3>
-      <p>Toda venda desse tipo de equipamento usa a <b>TOP 11011 – Venda com isenção de PIS e COFINS</b>.</p>
-      <h3>Aba Cabeçalho</h3>
-      <ul>
-        <li>Série da nota: 1</li>
-        <li>Parceiro: nome do cliente</li>
-        <li>Empresa: unidade que está realizando a venda</li>
-        <li>Tipo de negociação: forma de pagamento (crédito, débito, PIX, etc.)</li>
-        <li>Centro de resultado: unidade que está realizando a venda</li>
-        <li>Vendedor: representante comercial responsável</li>
-      </ul>
-      <h3>Aba Itens</h3>
-      <ol>
-        <li>Inserir produto, quantidade, local origem e local destino.</li>
-        <li>Dar o check e confirmar a nota.</li>
-      </ol>
-    `
-  },
-  {
-    id: "venda-por-encomenda",
-    title: "Venda por Encomenda",
-    keywords: ["venda por encomenda","encomenda","pedido de venda encomenda","equipamento sem estoque",
-      "cliente sem estoque","faturar encomenda","numero de serie encomenda","número de série encomenda",
-      "produto encomendado","sem estoque na loja"],
-    html: `
-      <span class="tag">Faturamento — Venda</span>
-      <h3>O que é</h3>
-      <p>Recebemos essa solicitação quando o cliente vem à loja e não temos o equipamento em estoque para fornecer no momento.</p>
-      <p>Antes de iniciar, confira: o comprovante de pagamento e a descrição do item vendido.</p>
-      <h3>1. Registrar o pedido (no momento da venda)</h3>
-      <p>No Portal de Vendas, acessar o documento <b>Pedido de Venda por Encomenda</b>.</p>
-      <ul>
-        <li>Preencher todos os campos do cabeçalho: nome do cliente, unidade responsável pela solicitação, forma de pagamento e nome do representante.</li>
-        <li>Do lado direito, informar qual produto foi comprado e salvar — <b>sem número de série</b>, já que essa numeração só será definida quando o equipamento chegar.</li>
-      </ul>
-      <p>Depois, o Representante Comercial deve imprimir o documento, coletar a assinatura do cliente, digitalizar de forma legível, enviar ao grupo de digitalização e anexar no Sankhya.</p>
-      <h3>2. Faturar quando o equipamento chegar</h3>
-      <p>Quando o equipamento chegar, a venda será emitida normalmente:</p>
-      <ol>
-        <li>Acessar o Portal de Vendas e localizar o pedido de venda, informando o nome do cliente no campo <b>Parceiro</b>.</li>
-        <li>Clicar sobre a nota e em <b>Faturar</b>.</li>
-        <li>O cabeçalho da nota já virá preenchido com as informações inseridas no pedido de venda, e o equipamento aparecerá na aba de produtos — faltando apenas informar o número de série.</li>
-        <li>Inserir o número de série, conferir os dados e confirmar a nota.</li>
-      </ol>
-      <div class="note">Caso o cliente fique com um equipamento provisório enquanto aguarda a chegada do encomendado, é necessário emitir contrato e remessa para esse equipamento provisório. Para o passo a passo completo, consulte o processo de Locação de Equipamentos.</div>
-    `
-  },
-  {
-    id: "solicitacao-white-martins-armazem",
-    title: "Qual Empresa Solicitar: White Martins ou Armazém",
-    keywords: ["white martins","armazem","armazém","qual empresa solicitar","cilindro domiciliar",
-      "cilindro portatil","cilindro portátil","concentrador","backup de oxigenio","backup de oxigênio",
-      "termo de responsabilidade","residencia com escadas","residência com escadas","prazo de entrega cilindro",
-      "72 horas uteis","72 horas úteis","solicitar cilindro","solicitar concentrador"],
-    html: `
-      <span class="tag">Operacional — Cilindros e Concentrador</span>
-      <h3>Qual empresa solicitar?</h3>
-      <p><b>White Martins:</b></p>
-      <ul>
-        <li>Cilindro domiciliar + concentrador</li>
-        <li>Cilindro domiciliar + cilindro portátil + concentrador</li>
-        <li>Cilindro domiciliar + concentrador + outros equipamentos</li>
-        <li>Equipamentos para BASE (lojas Oxigenar)</li>
-      </ul>
-      <p><b>Armazém:</b></p>
-      <ul>
-        <li>Somente cilindro domiciliar</li>
-        <li>Somente cilindro portátil</li>
-      </ul>
-      <div class="note">Caso o paciente retire o concentrador na loja, solicite o cilindro para o Armazém.</div>
+function switchTab(tab){
+  document.getElementById('tabCalendario').classList.toggle('active', tab==='calendario');
+  document.getElementById('tabFontes').classList.toggle('active', tab==='fontes');
+  document.getElementById('tabBtnCalendario').classList.toggle('active', tab==='calendario');
+  document.getElementById('tabBtnFontes').classList.toggle('active', tab==='fontes');
+}
+const MONTH_NAMES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
 
-      <h3>Como identificar de qual empresa é o paciente</h3>
-      <p>Na aba Contrato do Sankhya, acesse o campo Produto — o nome do equipamento especifica a empresa:</p>
-      <ul>
-        <li>Exemplo White Martins: <b>WM CONCENTRADOR YUWELL</b></li>
-        <li>Exemplo Armazém: <b>ARMAZÉM CILINDRO DOMICILIAR</b></li>
-      </ul>
+let state = { currentYear: 2026, currentMonth: 7 };
 
-      <h3>Regras importantes</h3>
-      <ul>
-        <li><b>Locação somente de cilindro, sem concentrador:</b> informar ao cliente a importância de ter um backup por segurança. Se o paciente quiser apenas 1 cilindro domiciliar ou 1 cilindro portátil, ele deve assinar o termo de responsabilidade, e a solicitação deve ser feita para o Armazém.</li>
-        <li><b>Padrão:</b> cilindro domiciliar + concentrador, garantindo o backup de oxigênio.</li>
-        <li><b>Residência com escadas:</b> solicitar cilindro de 4 m³. Se necessário, solicitar 2 cilindros (2 locações + 2 cargas).</li>
-        <li><b>Prazo de entrega:</b> informar sempre até 72 horas úteis.</li>
-        <li><b>Recebimento:</b> orientar o cliente a conferir se o cilindro está cheio no momento da entrega.</li>
-      </ul>
-
-      <h3>Atendimento fora do padrão</h3>
-      <p>É obrigatória a autorização da Liderança antes de prosseguir. No campo Observação do pedido, informar quem autorizou, o que foi autorizado e demais informações relevantes.</p>
-      <div class="note">Preencha todas as informações corretamente — dados incompletos podem atrasar o atendimento.</div>
-      <p>Dúvidas: <b>Vanessa</b>, <b>Bianca</b> ou <b>Vicent</b>.</p>
-    `
-  },
-  {
-    id: "troca-equipamento-locacao",
-    title: "Troca de Equipamento de Locação — Assistência",
-    keywords: ["troca de equipamento","troca de equipamento de locacao","troca de equipamento de locação",
-      "ocorrencia de assistencia 42","ocorrência de assistência 42","ocorrencia de entrega 46",
-      "ocorrência de entrega 46","trocou de equipamento","retorno de remessa troca","trocar equipamento cliente"],
-    html: `
-      <span class="tag">Faturamento — Assistência Técnica</span>
-      <h3>Troca de Equipamento de Locação — Assistência</h3>
-      <p><b>Documentos necessários:</b> fotos dos dois equipamentos — o que está sendo trocado e o que ficará no lugar.</p>
-      <h3>1. Troca no contrato (Tela de Contratos)</h3>
-      <p>Realizar a troca do equipamento diretamente no contrato correspondente.</p>
-      <ul>
-        <li><b>Mesmo modelo:</b> na aba Produtos/Serviços, basta desativar a série antiga, inserir a nova série e ativá-la.</li>
-        <li><b>Modelos diferentes:</b> criar uma ocorrência de <b>Assistência (42)</b> para o equipamento que está sendo devolvido; inserir o novo produto abaixo do produto desativado, com seu respectivo número de série, e criar para ele uma ocorrência de <b>Entrega (46)</b>.</li>
-      </ul>
-      <h3>2. Remessas (Portal de Vendas)</h3>
-      <ol>
-        <li>Dar o retorno da remessa do equipamento devolvido, informando o motivo <b>TROCOU DE EQUIPAMENTO</b> e, no campo Observações, registrar: <i>"Trocou pelo equipamento [nome/série do novo equipamento]."</i></li>
-        <li>Em seguida, emitir a remessa do novo equipamento.</li>
-      </ol>
-    `
-  },
-  {
-    id: "nota-fiscal-frete",
-    title: "Nota Fiscal com Frete Incluso",
-    keywords: ["frete","transportadora","cif","fob","peso bruto","volumes","correios","uber","braspress"],
-    html: `
-      <span class="tag">Faturamento</span>
-      <h3>Nota Fiscal com Frete Incluso</h3>
-      <ul>
-        <li><b>Parceiro Transportadora:</b> Correios ES, Uber, Braspress etc. — solicitar essa informação ao Representante.</li>
-        <li><b>Qtd. volumes:</b> preencher conforme informado.</li>
-        <li><b>Tipo de frete:</b> "Incluso" se o pagamento do frete for do cliente; "Extra nota" se não for.</li>
-        <li><b>CIF:</b> a Oxigenar paga o frete. <b>FOB:</b> o cliente paga o frete.</li>
-        <li><b>Peso bruto:</b> verificar e preencher se necessário.</li>
-      </ul>
-      <p>Dar o check na parte superior esquerda, confirmar o valor na aba Totais e, estando tudo certo, confirmar a NF.</p>
-    `
-  },
-  {
-    id: "pagamento-misto-desdobramento",
-    title: "Pagamento Misto (Desdobramento)",
-    keywords: ["pagamento misto","desdobramento","parcelar","varios titulos","vários títulos","aba financeiro"],
-    html: `
-      <span class="tag">Faturamento</span>
-      <h3>Pagamento Misto — Desdobramento</h3>
-      <p>Depois de preencher Cabeçalho e Itens normalmente:</p>
-      <ol>
-        <li>Ir na aba <b>Financeiro</b> → "Parcelar com vários tipos de título".</li>
-        <li>Clicar em "+" e preencher:
-          <ul>
-            <li>Tipo de título: conforme a forma de pagamento.</li>
-            <li>Nº de parcelas: conforme comprovante.</li>
-            <li>Prazo entre parcelas: 0 se débito/PIX; 30 se crédito.</li>
-            <li>Valor do desdobramento: conforme comprovante.</li>
-          </ul>
-        </li>
-        <li>Clicar em confirmar.</li>
-        <li>Dar o check na aba Itens.</li>
-        <li>Confirmar a nota.</li>
-      </ol>
-    `
-  },
-  {
-    id: "higienizacao",
-    title: "Processo de Higienização",
-    keywords: ["higienizacao","higienização","limpeza do equipamento","top 1004","top 2515",
-      "pedido de venda servico","pedido de venda serviço","pedido de assistencia","pedido de assistência",
-      "portal de compras","ativar fornecedor","tela de parceiros higienizacao","tela de parceiros higienização"],
-    html: `
-      <span class="tag">Processo completo</span>
-      <h3>Higienização</h3>
-      <p>Processo de limpeza do equipamento do cliente. Durante o período, o cliente pode ou não locar um equipamento da empresa até o dele ficar pronto.</p>
-      <h3>1. Tela de Parceiros</h3>
-      <p>Pesquisar o nome do cliente e, onde já está selecionado <b>CLIENTE</b>, ativar também a opção <b>FORNECEDOR</b>.</p>
-      <h3>2. Pedido de Venda-Serviço (Portal de Vendas, TOP 1004)</h3>
-      <ul>
-        <li>Série da nota: 1</li>
-        <li>Parceiro: nome do cliente</li>
-        <li>Empresa / Centro de resultado: unidade que está realizando a venda</li>
-        <li>Tipo de negociação: forma de pagamento</li>
-        <li>Vendedor: representante comercial responsável</li>
-        <li>Produto: Higienização — preencher quantidade e valor</li>
-      </ul>
-      <p>Salvar no check e confirmar a nota. <b>Essa nota deve ser assinada pelo cliente</b>, digitalizada e enviada no grupo de digitalização do representante.</p>
-      <h3>3. Portal de Compras (TOP 2515)</h3>
-      <p>Inclui o equipamento do cliente no sistema para depois transferir para a assistência técnica.</p>
-      <ul>
-        <li>Parceiro: nome do cliente</li>
-        <li>Tipo de negociação: 47 – Sem financeiro</li>
-        <li>Empresa: unidade que está fazendo a inclusão</li>
-        <li>Série: 1</li>
-        <li>Comprador: Anderson / sem vendedor</li>
-        <li>Produto: nome do produto inserido</li>
-      </ul>
-      <h3>4. Pedido de Assistência</h3>
-      <p>Produto: CLIENTE + equipamento informado. Quantidade conforme informado. No campo valor, informar o valor de venda do equipamento. Confirmar a nota.</p>
-      <h3>5. Transferência para a Assistência Técnica</h3>
-      <p>Finaliza o processo transferindo o equipamento da unidade para a assistência técnica.</p>
-      <div class="note">Se o cliente ficar com algum equipamento enquanto o dele está em higienização, fazer contrato e remessa normalmente.</div>
-    `
-  },
-  {
-    id: "nf-venda-pj",
-    title: "NF de Venda para PJ",
-    keywords: ["venda para pj","nf pj","pessoa juridica","pessoa jurídica","emissao pj","emissão pj"],
-    html: `
-      <span class="tag">Faturamento</span>
-      <h3>NF de Venda para PJ</h3>
-      <ol>
-        <li>Transferir o equipamento para o local <b>EMISSÃO PJ – VR</b> (vinculado à matriz): na tela de Itens, colocar o produto desejado e finalizar a transferência.</li>
-        <li>Emitir a nota normalmente (mesmo fluxo de faturamento padrão), selecionando: Empresa 1, Centro de Resultado Matriz e local de estoque EMISSÃO PJ – VR.</li>
-        <li>Confirmar a nota.</li>
-      </ol>
-    `
-  },
-  {
-    id: "nf-prefeitura",
-    title: "Emissão de NF na Prefeitura (Volta Redonda)",
-    keywords: ["prefeitura","simplissweb","nota da prefeitura","ajuste de cpap","leitura de relatorio",
-      "leitura de relatório","cnae","nota de servico","nota de serviço"],
-    html: `
-      <span class="tag">Faturamento — Serviço</span>
-      <h3>Emissão de NF na Prefeitura</h3>
-      <p>Sempre que for feito um ajuste de CPAP ou emissão de relatório, além do pedido de serviço no Sankhya, é preciso emitir também uma nota no site da Prefeitura de Volta Redonda.</p>
-      <p><b>Site:</b> <a href="https://voltaredonda.simplissweb.com.br/contrib/Account/Login" target="_blank" rel="noopener">voltaredonda.simplissweb.com.br</a></p>
-      <div class="note">O login (CNPJ e senha) é institucional — solicite com a coordenação, ele não fica registrado aqui por segurança.</div>
-      <h3>Campos a preencher (só os mencionados abaixo)</h3>
-      <ul>
-        <li>Data da emissão</li>
-        <li>CNAE: 62.09-1-00 — Suporte Técnico (sempre na discriminação)</li>
-        <li>Serviço feito: ex. "Ajuste de CPAP" ou "Leitura de relatório"</li>
-        <li>Dados do tomador: CPF, nome, endereço, CEP, e-mail</li>
-        <li>Valor</li>
-      </ul>
-      <p>Depois: conferir → emitir → enviar por e-mail. Ao final, salvar a nota em PDF e enviar ao representante.</p>
-      <div class="note">Exceção: notas de ajuste de CPAP ou relatórios da <b>Pulmonair</b> devem ser emitidas somente pelo Sankhya — a emissão pelo site da Prefeitura ainda está em análise para esses casos.</div>
-    `
-  },
-  {
-    id: "inutilizacao-numeracao",
-    title: "Inutilização de Numeração",
-    keywords: ["inutilizacao","inutilização","inutilizar nota","numeracao","numeração","nf-e","nfe",
-      "numero homologado","número homologado","nota emitida errada"],
-    html: `
-      <span class="tag">Faturamento</span>
-      <h3>Inutilização de Numeração</h3>
-      <ol>
-        <li>Ir no <b>Portal de Vendas</b>.</li>
-        <li>Procurar a nota pelo parceiro ou pelo número da NF.</li>
-        <li>Depois de encontrada, clicar na nota e selecionar a aba <b>NF-E</b> na parte de cima do portal.</li>
-        <li>Dentro de NF-E, clicar em <b>INUTILIZAÇÃO DE NUMERAÇÃO</b>.</li>
-        <li>Preencher:
-          <ul>
-            <li>Empresa: 1 – Matriz (no caso padrão)</li>
-            <li>Data de movimento: dia que a nota foi emitida</li>
-            <li>Modelo de documento fiscal: sempre 55</li>
-            <li>Série da nota: sempre 1</li>
-            <li>Numeração: o intervalo desejado (ex: 29564 a 29565)</li>
-            <li>Justificativa: descrever o motivo, ex. "notas emitidas erradas" — não existe um padrão fixo de texto</li>
-          </ul>
-        </li>
-        <li>Clicar em OK.</li>
-      </ol>
-      <div class="note">Se aparecer a mensagem "INUTILIZAÇÃO DE NÚMERO HOMOLOGADO", a inutilização foi feita corretamente.</div>
-    `
-  },
-  {
-    id: "venda-oxigenar-pulmonair-consignada",
-    title: "Venda Oxigenar de Equipamento Pulmonair (Consignada)",
-    keywords: ["venda consignada","estoque consignado","oxigenar pulmonair","equipamento pulmonair",
-      "venda de equipamento pulmonair"],
-    html: `
-      <span class="tag">Faturamento</span>
-      <h3>Venda Oxigenar de um Equipamento Pulmonair — Venda Consignada</h3>
-      <p>Sempre que uma unidade da Oxigenar vender um equipamento da Pulmonair, esse equipamento pertence ao <b>estoque consignado</b> da unidade.</p>
-      <h3>Na nota fiscal</h3>
-      <ul>
-        <li><b>Empresa:</b> a empresa da Pulmonair responsável pela consignação do equipamento.</li>
-        <li><b>Centro de Resultado e Local de Origem:</b> devem corresponder à unidade da Oxigenar que recebeu o equipamento.</li>
-      </ul>
-    `
-  },
-  {
-    id: "bonificacoes",
-    title: "Bonificações (Locação x Venda)",
-    keywords: ["bonificacao","bonificação","bonificacoes","bonificações","item bonificado",
-      "venda mais bonificacao","venda mais bonificação","locacao mais bonificacao"],
-    html: `
-      <span class="tag">Faturamento</span>
-      <h3>Bonificações — Padrão Atual</h3>
-      <ul>
-        <li>✅ <b>Bonificação em locação ou avulsa:</b> continua sendo feita normalmente, em nota separada.<br>
-          Ex.: locação 1740 + bonificação → pode emitir a bonificação em nota separada, sem mudança.</li>
-        <li>⚠️ <b>Venda + bonificação:</b> a bonificação deve ser diluída na própria nota de venda — <b>não existe mais nota separada</b> de bonificação nesse caso.<br>
-          Ex.: CPAP + filtro bonificado → fazer uma única nota de venda, ajustando os valores.</li>
-      </ul>
-      <div class="note">O valor do item bonificado deve ser o mesmo valor de venda, salvo exceções.</div>
-    `
-  },
-  {
-    id: "locacao-equipamentos-pop",
-    title: "Locação de Equipamentos no Sankhya (Contrato + Remessa)",
-    keywords: ["locacao de equipamentos","locação de equipamentos","emitir contrato de locacao",
-      "emitir contrato de locação","tela de contratos sankhya","remessa de locacao","remessa de locação",
-      "top 1120","top 1125","top 1118","documentos para locacao","documentos para locação","iniciar locacao","iniciar locação"],
-    html: `
-      <span class="tag">Faturamento — Locação</span>
-      <h3>Antes de iniciar</h3>
-      <p>Confira se já foram recebidos: documento de identidade com foto do cliente, comprovante de residência, comprovante de pagamento (via Google Forms) e o cadastro completo na tela de <b>Parceiros</b> (feito pelo Representante Comercial).</p>
-      <h3>Emissão do Contrato (Tela de Contratos)</h3>
-      <ul>
-        <li>Nome do cliente (<b>conferir CPF</b> antes de selecionar)</li>
-        <li>Empresa (unidade que está locando)</li>
-        <li>Data do pagamento (usar como data de início da locação)</li>
-        <li>Natureza: <b>Receita de locação</b> ou <b>Renovação de locação</b></li>
-        <li>Centro de Resultado, forma de pagamento, tipo de negociação, tipo de financeiro, tipo de pagamento e forma de contratação</li>
-        <li>Mês de Referência (ex: 01 / Mês de Aplicação) e data de término (se aplicável)</li>
-        <li>Produto locado — a descrição deve sempre começar com a palavra <b>"ATIVO"</b></li>
-        <li>TOP para faturamento: <b>1120</b></li>
-        <li>Preço: preencher primeiro o valor <b>mensal</b> para imprimir o contrato. Em planos trimestrais, semestrais, anuais ou CLUBS, depois de imprimir, voltar no campo e trocar pelo <b>valor total</b> do plano</li>
-        <li>Série: copiar exatamente como está registrada no Sankhya, com todos os caracteres e espaçamentos</li>
-      </ul>
-      <p>Depois de preencher tudo, imprimir o contrato e coletar assinatura do <b>cliente</b> (em todas as páginas) e do <b>Representante Comercial</b>.</p>
-      <h3>Emissão da Remessa (exceto contratos com cilindros)</h3>
-      <p>A remessa comprova a posse e a circulação legal do equipamento locado:</p>
-      <ul>
-        <li>Série da nota: sempre 1 · Número da nota: sempre 0</li>
-        <li>Parceiro: nome do cliente · Empresa: unidade responsável</li>
-        <li>Tipo de operação: <b>TOP 1125</b> para ativos da empresa, ou <b>TOP 1118</b> para equipamentos de terceiros</li>
-        <li>Tipo de negociação: sempre <b>47 – Sem financeiro</b></li>
-        <li>Natureza: Produto para locação</li>
-        <li>Centro de Resultado e Vendedor: conforme a locação</li>
-        <li>Produto e Série do produto</li>
-      </ul>
-      <p>Imprimir a remessa e coletar a assinatura do cliente.</p>
-      <h3>Digitalização e finalização</h3>
-      <p>O Representante Comercial digitaliza (de forma legível) todas as páginas do contrato, a remessa (se aplicável), os documentos pessoais do cliente e o comprovante de pagamento, e envia ao grupo de digitalização. O processo é considerado finalizado quando contrato e remessa estiverem emitidos, assinados e devidamente anexados no Sankhya.</p>
-    `
-  },
-  {
-    id: "renovacao-locacao",
-    title: "Renovação de Locação no Sankhya",
-    keywords: ["renovacao","renovação","renovar locacao","renovar locação","renovar contrato",
-      "novo prazo de locacao","novo prazo de locação","contrato de renovacao","contrato de renovação"],
-    html: `
-      <span class="tag">Faturamento — Locação</span>
-      <h3>O que é</h3>
-      <p>Renovação é uma nova locação do mesmo equipamento após o término do prazo do contrato anterior, com um novo prazo combinado entre as partes. O processo começa depois de receber e conferir o comprovante de pagamento via Google Forms.</p>
-      <h3>Emissão do contrato de renovação (Tela de Contratos)</h3>
-      <ul>
-        <li>Nome do cliente (conferir CPF)</li>
-        <li>Empresa (unidade que está locando)</li>
-        <li>Data do pagamento (data de início da locação)</li>
-        <li>Natureza: Receita de locação ou Renovação de locação</li>
-        <li>Centro de Resultado, forma de pagamento, tipo de negociação, tipo de pagamento, forma de contratação</li>
-        <li>Mês de Referência (ex: 01 / Mês de Aplicação) e data de término (se aplicável)</li>
-        <li>Produto locado — descrição sempre precedida da palavra <b>"ATIVO"</b></li>
-        <li>Preço: primeiro o valor mensal para impressão; em planos trimestrais/semestrais/anuais/CLUBS, voltar depois e ajustar para o valor total</li>
-        <li>Série: copiada exatamente como está no Sankhya</li>
-      </ul>
-      <div class="note">Na renovação normalmente não é preciso reanexar documentos pessoais nem comprovante de residência, já que devem estar no sistema — mas cabe ao Representante Comercial confirmar isso e solicitar o reenvio se estiver faltando.</div>
-      <p>Se o cliente continuar com o mesmo equipamento, verifique se a remessa já foi emitida. Se ainda não tiver sido emitida, ou se houver troca de equipamento, solicite ao Setor Administrativo a emissão da nota de remessa.</p>
-      <h3>Finalização</h3>
-      <p>Imprimir o contrato, coletar assinatura do cliente (todas as páginas) e do Representante Comercial. Digitalizar de forma legível o contrato completo e o comprovante de pagamento, enviar ao grupo de digitalização para anexação na tela de Contratos. O processo é finalizado quando contrato e remessa estiverem emitidos, assinados e anexados no sistema.</p>
-    `
-  },
-  {
-    id: "processo-emissao-bonificacao",
-    title: "Emissão da Nota Fiscal de Bonificação",
-    keywords: ["nota de bonificacao","nota de bonificação","emitir bonificacao","emitir bonificação",
-      "top 1117","bonificar acessorio","bonificar acessório","bonificacao plano semestral","bonificação plano semestral",
-      "processo de bonificacao","processo de bonificação"],
-    html: `
-      <span class="tag">Faturamento — Bonificação</span>
-      <h3>O que é</h3>
-      <p>Bonificação é o produto disponibilizado gratuitamente ao cliente após a aquisição de Planos Semestrais*, Clubs ou Planos Mensais em que falte algum acessório, em avaliações no Google, ou em qualquer outra situação aprovada pela Supervisão/Gerência.</p>
-      <p><i>*Em Planos Semestrais só é bonificado quando há campanha aberta e autorização informada nos canais de comunicação.</i></p>
-      <h3>Como iniciar</h3>
-      <p>Enviar: foto do acessório a ser bonificado, nome do cliente, motivo da bonificação e a autorização (se aplicável). Depois da análise, inicia-se a emissão da nota fiscal de bonificação.</p>
-      <h3>Emissão da nota (Portal de Vendas — TOP 1117 – Venda-Bonificação)</h3>
-      <ul>
-        <li>Série da nota: sempre 1 · Número da nota: sempre 0</li>
-        <li>Parceiro: nome do cliente</li>
-        <li>Empresa: unidade que está realizando a bonificação</li>
-        <li>Tipo de negociação: 47 – Sem financeiro</li>
-        <li>Natureza: já vem selecionada (Receita de vendas)</li>
-        <li>Centro de Resultado: unidade que está realizando a bonificação</li>
-        <li>Vendedor: responsável pela venda</li>
-      </ul>
-      <p>Depois de preenchidos todos os campos, a nota estará pronta para impressão — colete a assinatura do cliente.</p>
-      <h3>Finalização</h3>
-      <p>O Representante Comercial digitaliza de forma legível a nota assinada e envia ao grupo de digitalização, para que o Setor Administrativo anexe na tela de Portal de Vendas do cliente. O processo é considerado finalizado quando a nota estiver assinada, enviada e inserida com o comprovante de pagamento no Portal de Vendas.</p>
-    `
-  },
-  {
-    id: "recolhimento-equipamento",
-    title: "Recolhimento de Equipamento",
-    keywords: ["recolhimento","recolher equipamento","devolucao de equipamento","devolução de equipamento",
-      "ficha de recolhimento","retorno da remessa","desativar contrato","cliente devolveu equipamento"],
-    html: `
-      <span class="tag">Faturamento — Locação</span>
-      <h3>O que é</h3>
-      <p>Recolhimento é receber de volta o equipamento devolvido pelo cliente, quando ele o entrega em uma das unidades.</p>
-      <h3>Como funciona</h3>
-      <ol>
-        <li>Depois dos procedimentos do setor Comercial, é enviada uma solicitação de recolhimento ao Setor Administrativo, informando o equipamento, a série e o motivo da devolução.</li>
-        <li>No Portal de Vendas, o Setor Administrativo pesquisa o nome do cliente, clica no documento "LOCAÇÃO DE EQUIPAMENTOS PRÓPRIOS/TERCEIROS", clica em <b>DEV/EST</b>, preenche o motivo da devolução e confirma a nota.</li>
-        <li>É gerada uma <b>Ficha de Recolhimento</b> e o documento <b>Retorno da Remessa</b> — o Representante extrai, imprime, assina e coleta a assinatura do cliente.</li>
-        <li>O Setor Administrativo vai até a tela de <b>Contratos</b> e desativa todo o contrato.</li>
-        <li>A ficha de recolhimento e o retorno da remessa (assinados) são digitalizados de forma legível e enviados ao grupo de digitalização.</li>
-        <li>O Setor Administrativo baixa esse documento e insere na tela de Contratos, no nome do respectivo cliente.</li>
-      </ol>
-      <div class="note">O processo é considerado finalizado quando a ficha de recolhimento e o retorno da remessa estiverem emitidos, devidamente assinados e inseridos no sistema.</div>
-    `
-  },
-  {
-    id: "cadastro-parceiros-pj",
-    title: "Emissão NF PJs — Cadastro na Tela de Parceiros",
-    keywords: ["cadastro de parceiros","inscricao estadual","inscrição estadual","sintegra",
-      "revendedor","consumidor final nao contribuinte","consumidor final não contribuinte","aba fiscal"],
-    html: `
-      <span class="tag">Faturamento — PJ</span>
-      <h3>Emissão de NF para PJs — Cadastro na Tela de Parceiros</h3>
-      <p>Para saber se uma empresa tem Inscrição Estadual (IE) ativa, consultar o CNPJ no site
-        <a href="https://www.sintegrabrasil.com.br" target="_blank" rel="noopener">sintegrabrasil.com.br</a> (colocar o CNPJ e clicar na lupa).</p>
-      <ul>
-        <li><b>Se a empresa possui IE:</b> na aba Fiscal da tela de Parceiros, marcar como <b>Revendedor</b>.</li>
-        <li><b>Se não possui IE:</b> marcar como <b>Consumidor Final Não Contribuinte</b>.</li>
-      </ul>
-    `
-  },
-  {
-    id: "nf-assistencia-tecnica-higienizacao-portal",
-    title: "Emissão de Notas da Assistência Técnica (Higienização)",
-    keywords: ["assistencia tecnica","assistência técnica","emissao completa","emissão completa",
-      "codigo de tributacao","código de tributação","cnbs","nbs","prestador tomador",
-      "nota assistencia tecnica higienizacao"],
-    html: `
-      <span class="tag">Faturamento — Serviço</span>
-      <h3>Emissão das Notas da Assistência Técnica — Higienização</h3>
-      <ol>
-        <li>Abrir o <a href="https://www.nfse.gov.br/EmissorNacional/Login?ReturnUrl=%2fEmissorNacional" target="_blank" rel="noopener">Portal do Emissor Nacional de NFS-e</a> e clicar em <b>Emissão completa</b>, na barra superior.</li>
-        <li><b>Data de competência:</b> dia em que o serviço foi realizado — preferir sempre emitir a nota no mesmo dia da solicitação.</li>
-        <li><b>Prestador:</b> Oxigenar — conferir sempre os dados do emitente (CNPJ da assistência técnica).</li>
-        <li><b>Tomador:</b> o cliente — selecionar Brasil e preencher telefone, CPF e e-mail do cliente.</li>
-        <li><b>Intermediário do serviço:</b> não existe — deixar em branco.</li>
-        <li>Avançar.</li>
-        <li><b>Código de Tributação Nacional:</b> 14.02.01 – Assistência técnica.</li>
-        <li><b>Código de Tributação Municipal:</b> 14.02.01.001 – Assistência técnica.</li>
-        <li><b>"Serviço prestado é um caso de...?":</b> sempre marcar Não.</li>
-        <li><b>Código NBS:</b> 118032900 (sempre que for higienização).</li>
-        <li><b>Informações complementares:</b> não preencher.</li>
-        <li><b>Tributação Municipal:</b> sempre Não / Nenhum.</li>
-        <li><b>Tributação Federal PIS/COFINS:</b> Nenhum.</li>
-        <li><b>Tributação Federal PIS/COFINS/CSLL:</b> Nenhum.</li>
-      </ol>
-      <div class="note">Valor aproximado dos tributos municipais já aparece na própria página, um pouco acima. Tributos federais e estaduais: preencher zerado (0,00).</div>
-    `
-  },
-  {
-    id: "emissao-nf-b2b",
-    title: "Emissão de Notas Fiscais — B2B",
-    keywords: ["b2b","nota fiscal b2b","faturamento b2b","pedido separado","planilha de separacao",
-      "planilha de separação","frete incluso","fob","cif","revendedor b2b","grupo faturamento pj",
-      "separacao e faturamento b2b","separação e faturamento b2b","nf emitida"],
-    html: `
-      <span class="tag">Faturamento — B2B</span>
-      <h3>Emissão de Notas Fiscais — B2B</h3>
-      <ol>
-        <li><b>Recebimento do pedido:</b> os pedidos chegam pelo grupo "Separação e Faturamento B2B". Depois da separação dos produtos, o responsável encaminha a mensagem no grupo "Pedido Separado", respondendo ao arquivo do pedido.</li>
-        <li><b>Conferência das informações:</b> localize o pedido na Planilha de Separação e confira o que será necessário para a emissão: número(s) de série e/ou lote, transportadora, quantidade de volumes, peso e valor do frete.</li>
-        <li><b>Configuração do frete:</b> se o valor do frete for cobrado do cliente, selecione a opção <b>"Frete Incluso"</b> na emissão da nota fiscal. Atenção ao selecionar corretamente entre FOB e CIF:
-          <ul>
-            <li><b>FOB:</b> o comprador é responsável por solicitar o frete.</li>
-            <li><b>CIF:</b> a Oxigenar é responsável por solicitar o frete.</li>
-          </ul>
-        </li>
-        <li><b>Conferência do pagamento:</b> quando a forma de pagamento for PIX ou Link de Pagamento, confirme que o pagamento foi aprovado antes de emitir a nota fiscal.</li>
-        <li><b>Cadastro do cliente</b> (clientes novos no B2B): verifique se o cliente possui Inscrição Estadual. Caso possua, selecione a opção <b>Revendedor</b> no cadastro, antes da emissão.</li>
-        <li><b>Emissão da nota fiscal e do contrato:</b> depois de conferir todas as informações, emita a nota fiscal e o contrato. No preenchimento da nota fiscal, a Empresa deve ser sempre <b>1 – Matriz</b>, o Centro de Resultado deve ser <b>Vendas para PJ</b>, e a saída dos produtos sempre pelo <b>Estoque Central</b> (confirme essa informação na planilha).</li>
-        <li><b>Envio da documentação:</b> depois de emitida, envie a nota fiscal no grupo "Faturamento PJ".</li>
-        <li><b>Atualização da planilha:</b> atualize a Planilha de Separação, alterando o status para <b>"NF Emitida"</b> e registrando o número da nota fiscal.</li>
-      </ol>
-      <div class="note">Se a venda for por boleto, ao enviar a nota no grupo "Faturamento PJ", marque a Flávia (ou a Vanessa, durante o período de férias da Flávia) e solicite a emissão do boleto, informando a quantidade de parcelas.</div>
-      <div class="note">Se a planilha não apresentar o valor unitário dos produtos, consulte o preço correspondente e preencha o campo antes de prosseguir com a emissão da nota fiscal.</div>
-    `
-  },
-  {
-    id: "calculadora-rompimento-plano",
-    title: "Calculadora de Cancelamento de Plano (Multa)",
-    keywords: ["calcular multa","calculadora de cancelamento","calculadora de rompimento",
-      "rompimento de plano","cancelamento de plano","multa de cancelamento","multa de rompimento",
-      "calcular rompimento","valor a devolver","estorno multa 30","quanto devolver ao cliente",
-      "calcular cancelamento"],
-    html: `
-      <span class="tag">Faturamento — Cancelamento</span>
-      <h3>Calculadora de Cancelamento de Plano</h3>
-      <p>Preencha os dados abaixo — os meses utilizados são calculados automaticamente a partir das datas de início e finalização do plano.</p>
-      <div class="note">Como contamos os meses: cada mês do plano "fecha" sempre no mesmo dia do mês de início. Exemplo: se o plano começou em 15/01, o 1º mês fecha em 15/02, o 2º em 15/03, e assim por diante. Se a data de finalização já alcançou esse dia no mês, o mês conta inteiro; se for antes, esse último mês não entra na contagem.</div>
-      <div class="mini-calc">
-        <label>Plano de quantos meses?
-          <input type="number" class="c-meses-plano" min="1" placeholder="Ex: 12">
-        </label>
-        <label>Valor total do plano (R$)
-          <input type="text" class="c-valor-total" placeholder="Ex: 1200,00">
-        </label>
-        <label>O plano iniciou em qual data?
-          <input type="date" class="c-data-inicio">
-        </label>
-        <label>Está finalizando (cancelando) em qual data?
-          <input type="date" class="c-data-fim">
-        </label>
-        <button type="button" class="calc-btn" onclick="calcularRompimento(this)">Calcular</button>
-      </div>
-    `
-  },
-  {
-    id: "faturamento-diario-contratos",
-    title: "Faturamento Diário de Contratos",
-    keywords: ["faturamento diario","faturamento diário","faturar contratos","faturamento de contratos",
-      "tela de contratos faturamento","recorrencia oxigenar","recorrência oxigenar","recorrencia pulmonair",
-      "recorrência pulmonair","boleto oxigenar","boleto pulmonair","atualizar local de origem",
-      "portal de vendas 1120","conferencia financeira","conferência financeira","planos de fidelizacao",
-      "planos de fidelização","tipo de negociacao 79","tipo de negociacao 40","tipo de negociacao 43",
-      "movimentacao financeira","movimentação financeira","recibo de locacao","recibo de locação"],
-    html: `
-      <span class="tag">Faturamento — Contratos</span>
-      <h3>1. Tela de Contratos — Preparação</h3>
-      <ol>
-        <li>Filtrar somente os contratos <b>ativos</b>.</li>
-        <li>Na descrição (tipo de título), deixar selecionadas apenas as opções <b>"Cartão de crédito, débito e PIX chave"</b> e clicar em <b>Aplicar</b>.</li>
-        <li>Marcar os contratos das datas anteriores, com exceção do dia de hoje.</li>
-      </ol>
-      <div class="note">Atentar para a quantidade que aparece na caixinha de seleção.</div>
-      <p>Na coluna de referência do último faturamento, ordenar para visualizar todos os registros agrupados e, em seguida, <b>excluir o faturamento</b>.</p>
-
-      <h3>2. Exclusão do Faturamento Anterior (Portal de Vendas)</h3>
-      <ol>
-        <li>No campo <b>Data da negociação</b>, selecionar um período de 2 meses retroativos até a data atual (ex.: de 12/03/2026 até 12/05/2026).</li>
-        <li>Acessar o filtro e pesquisar apenas os nomes exibidos na tela de Contratos.</li>
-        <li>Excluir somente os registros do <b>mês vigente</b>.</li>
-        <li>Após selecionar, clicar no ícone da lixeira para excluir.</li>
-      </ol>
-
-      <h3>3. Ajustes na Tela de Contratos (antes de faturar)</h3>
-      <ul>
-        <li>Ordenar pela forma de contratação.</li>
-        <li>Inserir o valor total em todos os contratos dos planos de fidelidade aplicáveis.</li>
-        <li>Garantir que todos os contratos estejam com o valor integral.</li>
-        <li>Ordenar pelo tipo de negociação, seguindo a sequência: primeiro <b>OX</b>, depois <b>Pulmonair</b>.</li>
-        <li>Realizar uma conferência rápida das informações.</li>
-      </ul>
-
-      <h3>4. Sequência de Faturamento por Forma de Pagamento</h3>
-      <p>Faturar seguindo a ordem das formas de pagamento: cartão de crédito → cartão de crédito em 2x → cartão de crédito em 3x → e assim sucessivamente.</p>
-
-      <h3>5. Tela de Faturamento de Contratos — Parâmetros Obrigatórios</h3>
-      <p>Manter ativos os filtros de <b>Empresa: Oxigenar</b> e <b>Tipo de negociação</b>. Preencher:</p>
-      <ul>
-        <li>Tipo de operação: <b>1120 – Recibo de locação</b></li>
-        <li>Forma de pagamento: <b>14 – Cartão de crédito</b></li>
-        <li>Tipo de negociação: <b>79 – Oxigenar – Cartão de crédito</b></li>
-        <li>Tipo de cobrança: <b>9 – Equipamento em locação</b></li>
-        <li>Data para faturamento: <b>sempre a data atual</b></li>
-        <li>Mês de referência: <b>01 do mês vigente</b></li>
-        <li>Série: <b>0</b></li>
-      </ul>
-
-      <h3>6. Tela de Parâmetros</h3>
-      <ul>
-        <li>Data do contrato: início do mês vigente até o dia anterior ao faturamento.</li>
-        <li>Tipo de negociação: usar o mesmo código informado antes (ex.: 79 – Oxigenar – Cartão de crédito).</li>
-      </ul>
-      <p>Depois de preencher, clicar em <b>Aplicar</b>.</p>
-
-      <h3>7. Conferência e Faturamento</h3>
-      <p>Os contratos serão exibidos conforme os parâmetros definidos. Antes de faturar, fazer uma conferência rápida com a tela de Contratos e validar as informações. Estando tudo correto, clicar em <b>Faturar</b>. Repetir o processo sucessivamente para os demais tipos de pagamento.</p>
-
-      <h3>8. Ajuste dos Planos de Fidelização (pós-faturamento)</h3>
-      <p>Retornar à tela de Contratos, ordenar pelos planos, acessar cada plano de fidelização e inserir novamente o valor mensal correspondente de cada plano.</p>
-
-      <h3>9. Padronização dos Contratos para Boleto</h3>
-      <p>Ordenar os contratos pelo tipo de negociação, agrupando por empresa (Oxigenar / Pulmonair).</p>
-      <p><b>Alteração em massa — Oxigenar:</b> selecionar todos os contratos da Oxigenar, acessar <b>Edição múltipla</b> e preencher:</p>
-      <ul>
-        <li>Forma de pagamento: <b>4 – Boleto</b></li>
-        <li>Tipo de negociação: <b>40 – Oxigenar – Boleto</b></li>
-        <li>Periodicidade do faturamento: <b>Mensal</b></li>
-      </ul>
-      <p><b>Alteração em massa — Pulmonair:</b> repetir o mesmo procedimento, alterando apenas o tipo de negociação:</p>
-      <ul>
-        <li>Forma de pagamento: <b>4 – Boleto</b></li>
-        <li>Tipo de negociação: <b>48 – Pulmonair – Boleto 30</b></li>
-        <li>Periodicidade do faturamento: <b>Mensal</b></li>
-      </ul>
-      <div class="note">Depois de preencher os 3 campos de cada alteração em massa, salvar clicando no ícone de confirmação (check).</div>
-
-      <h3>10. Recorrência</h3>
-      <p><b>Oxigenar:</b> na tela de Faturamento de Contratos, manter ativo o filtro da Oxigenar e preencher:</p>
-      <ul>
-        <li>Tipo de operação: <b>1120 – Recibo de locação</b></li>
-        <li>Forma de pagamento: <b>24 – Recorrência</b></li>
-        <li>Tipo de negociação: <b>43 – Oxigenar – Recorrência</b></li>
-        <li>Tipo de cobrança: <b>9 – Cobrança de equipamento</b></li>
-      </ul>
-      <p><b>Pulmonair:</b> repetir na mesma tela (mantendo o filtro da Oxigenar) e preencher:</p>
-      <ul>
-        <li>Tipo de operação: <b>1120 – Recibo de locação</b></li>
-        <li>Forma de pagamento: <b>24 – Recorrência</b></li>
-        <li>Tipo de negociação: <b>63 – Pulmonair – Recorrência</b></li>
-        <li>Tipo de cobrança: <b>9 – Cobrança de equipamento</b></li>
-      </ul>
-
-      <h3>11. Etapa Final — Conferência Financeira</h3>
-      <p>Na tela de Movimentação Financeira:</p>
-      <ul>
-        <li>Alterar a visualização para o modo grade.</li>
-        <li>Remover os três filtros inferiores.</li>
-        <li>No campo Data da negociação, informar a data do faturamento.</li>
-        <li>Aplicar o filtro.</li>
-      </ul>
-      <p>Conferir se o valor total faturado corresponde ao total processado no faturamento. Em seguida, exportar os dados para planilha Excel, salvar o arquivo e encaminhar para o responsável pela atualização da planilha financeira.</p>
-
-      <h3>12. Portal de Vendas — Atualização Final dos Registros</h3>
-      <ol>
-        <li>Acessar o Portal de Vendas.</li>
-        <li>No campo Data de Negociação, informar a data do dia vigente.</li>
-        <li>Clicar nos três pontos (...) e selecionar a opção <b>1120 – Recibo de Locação</b>.</li>
-        <li>O sistema exibirá todos os faturamentos realizados na data informada.</li>
-        <li>Selecionar todos os registros exibidos na listagem <i>(caso tenha havido faturamento por boleto, retirar esses registros da lista)</i>.</li>
-        <li>Clicar no ícone do raio (Ações).</li>
-        <li>Selecionar a opção <b>Atualizar Local de Origem</b> para concluir a atualização dos registros selecionados.</li>
-        <li>Aguardar a mensagem de confirmação informando que os registros foram atualizados com sucesso.</li>
-        <li>Selecionar novamente todos os registros da listagem.</li>
-        <li>Clicar na seta para baixo, ao lado do ícone de três pontos (...), e selecionar a opção <b>Confirmar</b>.</li>
-      </ol>
-    `
-  },
-  {
-    id: "gerador-recibo-vale-transporte",
-    title: "Gerador de Recibo de Vale-Transporte (PDF)",
-    keywords: ["vale transporte","vale-transporte","recibo de vale transporte","recibo vt","gerar recibo vt",
-      "quantos vales comprar","calcular vale transporte","recibo em pdf","dias uteis vale transporte",
-      "dias úteis vale transporte","passagem ida e volta"],
-    html: `
-      <span class="tag">Recursos Humanos — VT</span>
-      <h3>Gerador de Recibo de Vale-Transporte (Oxigenar)</h3>
-      <p>Preencha os dados abaixo — o valor total é calculado automaticamente (dias úteis × valor diário informado) e já sai por extenso no recibo. Ao clicar em Gerar, o PDF é baixado no modelo oficial da Oxigenar.</p>
-      <div class="mini-calc">
-        <label>Nome completo do funcionário
-          <input type="text" class="vt-nome" placeholder="Ex: João da Silva">
-        </label>
-        <label>CPF do funcionário
-          <input type="text" class="vt-cpf" placeholder="Ex: 691.017.937-48">
-        </label>
-        <label>Mês de referência (do transporte)
-          <input type="month" class="vt-mes">
-        </label>
-        <label>Quantos dias úteis o funcionário trabalhou no mês?
-          <input type="number" class="vt-dias" min="1" placeholder="Ex: 25">
-        </label>
-        <label>Valor diário gasto com transporte (R$)
-          <input type="text" class="vt-valor-diario" placeholder="Ex: 11,80">
-        </label>
-        <label>Cidade
-          <input type="text" class="vt-cidade" value="Volta Redonda">
-        </label>
-        <label>Data do recibo (assinatura)
-          <input type="date" class="vt-data-recibo">
-        </label>
-        <label>Assinatura (desenhe abaixo com o mouse ou o dedo)
-          <canvas class="vt-assinatura-pad" width="300" height="120"></canvas>
-        </label>
-        <button type="button" class="calc-btn-secondary" onclick="limparAssinatura(this)">Limpar assinatura</button>
-        <button type="button" class="calc-btn" onclick="gerarReciboVT(this)">Gerar Recibo em PDF</button>
-      </div>
-    `
-  }
+const NATIONAL_FIXED = [
+  [1,1,"Confraternização Universal"],
+  [4,21,"Tiradentes"],
+  [5,1,"Dia do Trabalho"],
+  [9,7,"Independência do Brasil"],
+  [10,12,"Nossa Senhora Aparecida"],
+  [11,2,"Finados"],
+  [11,15,"Proclamação da República"],
+  [11,20,"Consciência Negra"],
+  [12,25,"Natal"]
 ];
 
-/* ========================= CALCULADORA DE CANCELAMENTO DE PLANO ========================= */
-function formatarMoeda(valor){
-  return "R$ " + valor.toLocaleString("pt-BR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const MOVABLE = {
+  2026: { sextaSanta:"2026-04-03", carnavalSeg:"2026-02-16", carnavalTer:"2026-02-17", corpusChristi:"2026-06-04" },
+  2027: { sextaSanta:"2027-03-26", carnavalSeg:"2027-02-08", carnavalTer:"2027-02-09", corpusChristi:"2027-05-27" }
+};
+
+const STATE_CONFIG = {
+  RJ: {
+    fixed: [[4,23,"Dia de São Jorge (estadual)"]],
+    carnavalTerObrigatorio: true,
+    corpusChristiObrigatorio: true
+  },
+  SP: { fixed: [[7,9,"Revolução Constitucionalista de 1932 (estadual)"]] },
+  MG: { fixed: [] },
+  RS: { fixed: [[9,20,"Data Magna do RS / Dia do Gaúcho (estadual)"]] },
+  PR: { fixed: [] },
+  BA: { fixed: [[7,2,"Independência da Bahia (estadual)"]] }
+};
+
+const CITY_CONFIG = {
+  "Rio de Janeiro":      { uf:"RJ", state:"RJ", fixed:[[1,20,"São Sebastião, padroeiro (municipal)"]] },
+  "Niterói":             { uf:"RJ", state:"RJ", fixed:[[6,24,"São João, padroeiro (municipal)"],[11,22,"Aniversário de Niterói (municipal)"]] },
+  "Nova Iguaçu":         { uf:"RJ", state:"RJ", fixed:[[6,13,"Santo Antônio, padroeiro (municipal)"]] },
+  "Volta Redonda":       { uf:"RJ", state:"RJ", fixed:[[6,13,"Santo Antônio, padroeiro (municipal)"]], unconfirmed:[[7,17,"Aniversário de Volta Redonda — fontes divergem se é feriado oficial; confirmar com a prefeitura"]] },
+  "São Paulo":           { uf:"SP", state:"SP", fixed:[[1,25,"Aniversário de São Paulo (municipal)"]], corpusChristiObrigatorio:true },
+  "Guarulhos":           { uf:"SP", state:"SP", fixed:[[12,8,"Aniversário de Guarulhos / N. Sra. da Conceição (municipal)"]] },
+  "Osasco":              { uf:"SP", state:"SP", fixed:[[2,19,"Emancipação de Osasco (municipal)"],[6,13,"Santo Antônio, padroeiro (municipal)"]] },
+  "São Caetano do Sul":  { uf:"SP", state:"SP", fixed:[[7,28,"Aniversário de São Caetano do Sul (municipal)"]] },
+  "Belo Horizonte":      { uf:"MG", state:"MG", fixed:[[8,15,"Assunção de Nossa Senhora (municipal)"],[12,8,"Imaculada Conceição (municipal)"]], corpusChristiObrigatorio:true },
+  "Juiz de Fora":        { uf:"MG", state:"MG", fixed:[[6,13,"Santo Antônio, padroeiro (municipal)"]] },
+  "Porto Alegre":        { uf:"RS", state:"RS", fixed:[[2,2,"N. Sra. dos Navegantes / Iemanjá (municipal)"]], corpusChristiObrigatorio:true },
+  "Curitiba":            { uf:"PR", state:"PR", fixed:[[9,8,"N. Sra. da Luz dos Pinhais, padroeira (municipal)"]], corpusChristiObrigatorio:true },
+  "Salvador":            { uf:"BA", state:"BA", fixed:[[6,24,"São João (municipal)"],[12,8,"N. Sra. da Conceição da Praia, padroeira (municipal)"]], corpusChristiObrigatorio:true }
+};
+
+const DOW_NAMES = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+
+function pad(n){ return n.toString().padStart(2,'0'); }
+function fixedToDate(year, monthDay){ return `${year}-${pad(monthDay[0])}-${pad(monthDay[1])}`; }
+function dowOf(isoDate){
+  const [y,m,d] = isoDate.split('-').map(Number);
+  return new Date(y, m-1, d).getDay();
 }
 
-function parseValorMonetario(str){
-  // Aceita "1200,00", "1200.00", "1.200,00" — sempre tratando vírgula como decimal quando presente
-  const limpo = str.trim().replace(/\s/g,"");
-  if(limpo.includes(",")){
-    return parseFloat(limpo.replace(/\./g,"").replace(",", "."));
+function buildHolidaysForCity(cityName, year){
+  const cfg = CITY_CONFIG[cityName];
+  const stateCfg = STATE_CONFIG[cfg.state];
+  const mv = MOVABLE[year];
+  let list = [];
+
+  NATIONAL_FIXED.forEach(md => list.push({date: fixedToDate(year, md), name: md[2], type:"nacional", obrigatorio:true}));
+  list.push({date: mv.sextaSanta, name:"Sexta-feira Santa", type:"nacional", obrigatorio:true});
+
+  const carnavalTerObrig = !!stateCfg.carnavalTerObrigatorio;
+  list.push({date: mv.carnavalSeg, name:"Carnaval (segunda-feira)", type:"facultativo", obrigatorio:false});
+  list.push({date: mv.carnavalTer, name:"Carnaval (terça-feira)"+(carnavalTerObrig?" — feriado estadual no RJ":""), type: carnavalTerObrig ? "estadual" : "facultativo", obrigatorio: carnavalTerObrig});
+
+  const ccObrig = !!stateCfg.corpusChristiObrigatorio || !!cfg.corpusChristiObrigatorio;
+  let ccLabel = "Corpus Christi";
+  if (stateCfg.corpusChristiObrigatorio) ccLabel += " — feriado estadual no RJ";
+  else if (cfg.corpusChristiObrigatorio) ccLabel += " — feriado municipal";
+  list.push({date: mv.corpusChristi, name: ccLabel, type: ccObrig ? (stateCfg.corpusChristiObrigatorio ? "estadual":"municipal") : "facultativo", obrigatorio: ccObrig});
+
+  stateCfg.fixed.forEach(md => list.push({date: fixedToDate(year, md), name: md[2], type:"estadual", obrigatorio:true}));
+  cfg.fixed.forEach(md => list.push({date: fixedToDate(year, md), name: md[2], type:"municipal", obrigatorio:true}));
+  if (cfg.unconfirmed) cfg.unconfirmed.forEach(md => list.push({date: fixedToDate(year, md), name: md[2], type:"facultativo", obrigatorio:false}));
+
+  return list.sort((a,b)=>a.date.localeCompare(b.date));
+}
+
+function daysInMonth(year, month){ return new Date(year, month+1, 0).getDate(); }
+
+function computeBusinessDays(year, month, obligDatesSet){
+  const total = daysInMonth(year, month);
+  let count = 0;
+  for(let d=1; d<=total; d++){
+    const dt = new Date(year, month, d);
+    const dow = dt.getDay();
+    const iso = `${year}-${pad(month+1)}-${pad(d)}`;
+    if(dow === 0) continue;
+    if(obligDatesSet.has(iso)) continue;
+    count++;
   }
-  return parseFloat(limpo);
+  return count;
 }
 
-function mesesEntreDatas(inicio, fim){
-  let meses = (fim.getFullYear() - inicio.getFullYear()) * 12 + (fim.getMonth() - inicio.getMonth());
-  if(fim.getDate() < inicio.getDate()) meses -= 1;
-  return Math.max(0, meses);
+function changeMonth(delta){
+  state.currentMonth += delta;
+  if(state.currentMonth < 0){ state.currentMonth = 11; state.currentYear--; }
+  if(state.currentMonth > 11){ state.currentMonth = 0; state.currentYear++; }
+  if(state.currentYear < 2026) { state.currentYear = 2026; state.currentMonth = 0; }
+  if(state.currentYear > 2027) { state.currentYear = 2027; state.currentMonth = 11; }
+  render();
 }
 
-function explicarContagemMeses(inicio, fim, mesesUsados){
-  const fmt = d => d.toLocaleDateString("pt-BR");
-  const diaInicio = inicio.getDate();
-  const diaFim = fim.getDate();
-  const mesesCalendario = (fim.getFullYear() - inicio.getFullYear()) * 12 + (fim.getMonth() - inicio.getMonth());
-  const plural = n => n === 1 ? "mês" : "meses";
-  const viradas = n => n === 1 ? "1 virada de mês" : `${n} viradas de mês`;
+function render(){
+  document.getElementById('monthLabel').textContent = `${MONTH_NAMES[state.currentMonth]} ${state.currentYear}`;
+  const considerFacultativo = document.getElementById('considerFacultativo').checked;
+  const container = document.getElementById('citiesContainer');
+  container.innerHTML = '';
 
-  if(diaFim >= diaInicio){
-    return `Contamos <b>${mesesUsados} ${plural(mesesUsados)}</b> porque cada mês do plano "fecha" sempre no dia <b>${diaInicio}</b> (o mesmo dia do início, ${fmt(inicio)}). Entre ${fmt(inicio)} e ${fmt(fim)} houve ${viradas(mesesCalendario)}, e como o dia final (${diaFim}) já alcançou o dia ${diaInicio}, esse último mês também fechou completo — por isso o total é ${mesesUsados}.`;
-  }
-  return `Contamos <b>${mesesUsados} ${plural(mesesUsados)}</b> porque cada mês do plano "fecha" sempre no dia <b>${diaInicio}</b> (o mesmo dia do início, ${fmt(inicio)}). Entre ${fmt(inicio)} e ${fmt(fim)} houve ${viradas(mesesCalendario)}, mas o dia final (${diaFim}) ainda não chegou no dia ${diaInicio} desse último mês — ou seja, esse último mês começou mas não fechou um ciclo completo, então ele não entra na contagem. Por isso o total é ${mesesUsados}.`;
-}
+  Object.keys(CITY_CONFIG).forEach(cityName => {
+    const cfg = CITY_CONFIG[cityName];
+    const allHolidays = buildHolidaysForCity(cityName, state.currentYear);
+    const monthHolidays = allHolidays.filter(h => {
+      const [y,m] = h.date.split('-');
+      return parseInt(y,10) === state.currentYear && parseInt(m,10) === state.currentMonth+1;
+    });
 
-function calcularRompimento(btn){
-  const wrap = btn.closest(".mini-calc");
-  const mesesPlano = parseInt(wrap.querySelector(".c-meses-plano").value, 10);
-  const valorTotal = parseValorMonetario(wrap.querySelector(".c-valor-total").value || "");
-  const dataInicioStr = wrap.querySelector(".c-data-inicio").value;
-  const dataFimStr = wrap.querySelector(".c-data-fim").value;
+    const obligDates = new Set(
+      monthHolidays.filter(h => h.obrigatorio || (considerFacultativo && h.type==="facultativo")).map(h=>h.date)
+    );
+    const businessDays = computeBusinessDays(state.currentYear, state.currentMonth, obligDates);
+    const totalDays = daysInMonth(state.currentYear, state.currentMonth);
+    const countedHolidays = monthHolidays.filter(h => h.obrigatorio || (considerFacultativo && h.type==="facultativo"));
 
-  let erroEl = wrap.querySelector(".calc-error");
-  if(erroEl) erroEl.remove();
+    const card = document.createElement('div');
+    card.className = 'city-card';
 
-  function mostrarErro(msg){
-    const e = document.createElement("div");
-    e.className = "calc-error";
-    e.textContent = msg;
-    wrap.appendChild(e);
-  }
+    const rowsHtml = monthHolidays.length
+      ? monthHolidays.map(h => {
+          const counted = h.obrigatorio || (considerFacultativo && h.type==="facultativo");
+          const dateDisplay = h.date.split('-').reverse().slice(0,2).join('/');
+          const dow = dowOf(h.date);
+          const dowName = DOW_NAMES[dow];
+          const isSunday = dow === 0;
+          return `<div class="holiday-row ${counted?'':'facultativo'}">
+            <span class="hdate">${dateDisplay}<span class="dow ${isSunday?'sunday':''}">${dowName}</span></span>
+            <span class="htag ${h.type}">${h.type}</span>
+            <span class="hname">${h.name}${isSunday?'<span class="sunday-note">— cai no domingo, não precisa descontar</span>':''}</span>
+          </div>`;
+        }).join('')
+      : `<div class="empty-holidays">Nenhum feriado neste mês.</div>`;
 
-  if(!mesesPlano || mesesPlano <= 0){ mostrarErro("Informe quantos meses tem o plano."); return; }
-  if(!valorTotal || isNaN(valorTotal) || valorTotal <= 0){ mostrarErro("Informe o valor total do plano."); return; }
-  if(!dataInicioStr || !dataFimStr){ mostrarErro("Informe as duas datas (início e finalização)."); return; }
-
-  const dataInicio = new Date(dataInicioStr + "T00:00:00");
-  const dataFim = new Date(dataFimStr + "T00:00:00");
-  if(dataFim < dataInicio){ mostrarErro("A data de finalização não pode ser anterior à data de início."); return; }
-
-  const mesesUsados = mesesEntreDatas(dataInicio, dataFim);
-
-  if(mesesUsados > mesesPlano){
-    addBotBubble(`<span class="tag">Cálculo de Multa</span><br>Erro: os meses utilizados (${mesesUsados}) não podem ser maiores que o total do plano (${mesesPlano}).`);
-    return;
-  }
-
-  const valorMensal = valorTotal / mesesPlano;
-  const mensalidadesUtilizadas = valorMensal * mesesUsados;
-  const mensalidadesRestantes = valorTotal - mensalidadesUtilizadas;
-  const multa = mensalidadesRestantes * 0.3;
-  const valorDevolvido = valorTotal - multa - mensalidadesUtilizadas;
-
-  addBotBubble(`
-    <span class="tag">Cálculo de Multa</span>
-    <h3>Resultado do Cancelamento</h3>
-    <p>Meses utilizados (calculado pelas datas): <b>${mesesUsados}</b> de <b>${mesesPlano}</b> meses do plano.</p>
-    <div class="note">${explicarContagemMeses(dataInicio, dataFim, mesesUsados)}</div>
-    <ul>
-      <li>Mensalidades utilizadas = <b>${formatarMoeda(mensalidadesUtilizadas)}</b></li>
-      <li>Mensalidades restantes = <b>${formatarMoeda(mensalidadesRestantes)}</b></li>
-      <li>Multa (30% em cima do restante) = <b>${formatarMoeda(multa)}</b></li>
-      <li>Valor pago: <b>${formatarMoeda(valorTotal)}</b></li>
-    </ul>
-    <div class="note">Valor a ser devolvido = valor pago − multa − mensalidades utilizadas<br>
-      <b>Valor a ser devolvido = ${formatarMoeda(valorDevolvido)}</b></div>
-  `);
-}
-
-/* ========================= RECIBO DE VALE-TRANSPORTE (PDF) ========================= */
-const MESES_PT = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
-const LOGO_OXIGENAR_B64 = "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";
-
-function formatarMesAno(str){
-  const [ano, mes] = str.split("-");
-  return MESES_PT[parseInt(mes, 10) - 1] + "/" + ano;
-}
-
-/* ---- Conversor de valor monetário para texto por extenso (pt-BR) ---- */
-const UNIDADES_EXT = ["zero","um","dois","três","quatro","cinco","seis","sete","oito","nove"];
-const DEZ_A_DEZENOVE_EXT = ["dez","onze","doze","treze","quatorze","quinze","dezesseis","dezessete","dezoito","dezenove"];
-const DEZENAS_EXT = ["","","vinte","trinta","quarenta","cinquenta","sessenta","setenta","oitenta","noventa"];
-const CENTENAS_EXT = ["","cento","duzentos","trezentos","quatrocentos","quinhentos","seiscentos","setecentos","oitocentos","novecentos"];
-
-function centenaPorExtenso(n){
-  if(n === 0) return "";
-  if(n === 100) return "cem";
-  const c = Math.floor(n/100);
-  const resto = n % 100;
-  const partes = [];
-  if(c > 0) partes.push(CENTENAS_EXT[c]);
-  if(resto > 0){
-    if(resto < 10) partes.push(UNIDADES_EXT[resto]);
-    else if(resto < 20) partes.push(DEZ_A_DEZENOVE_EXT[resto-10]);
-    else {
-      const d = Math.floor(resto/10);
-      const u = resto % 10;
-      partes.push(u > 0 ? (DEZENAS_EXT[d] + " e " + UNIDADES_EXT[u]) : DEZENAS_EXT[d]);
-    }
-  }
-  return partes.join(" e ");
-}
-
-function numeroPorExtenso(n){
-  if(n === 0) return "zero";
-  const milhar = Math.floor(n/1000);
-  const resto = n % 1000;
-  const partes = [];
-  if(milhar > 0){
-    partes.push(milhar === 1 ? "mil" : (centenaPorExtenso(milhar) + " mil"));
-  }
-  if(resto > 0){
-    const precisaE = milhar > 0 && (resto < 100 || resto % 100 === 0);
-    partes.push(precisaE ? ("e " + centenaPorExtenso(resto)) : centenaPorExtenso(resto));
-  }
-  return partes.join(" ");
-}
-
-function valorPorExtenso(valor){
-  const reais = Math.floor(valor + 1e-9);
-  const centavos = Math.round((valor - reais) * 100);
-  let texto = numeroPorExtenso(reais) + " " + (reais === 1 ? "real" : "reais");
-  if(centavos > 0){
-    texto += " e " + numeroPorExtenso(centavos) + " " + (centavos === 1 ? "centavo" : "centavos");
-  }
-  return texto;
-}
-
-function formatarDataPorExtenso(dataStr){
-  const d = new Date(dataStr + "T00:00:00");
-  return `${d.getDate()} de ${MESES_PT[d.getMonth()]} de ${d.getFullYear()}`;
-}
-
-/* ---- Assinatura desenhada à mão (canvas) ---- */
-function initSignaturePads(container){
-  container.querySelectorAll(".vt-assinatura-pad").forEach(canvas=>{
-    if(canvas.dataset.initialized) return;
-    canvas.dataset.initialized = "1";
-    const ctx = canvas.getContext("2d");
-    ctx.fillStyle = "#ffffff";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    ctx.strokeStyle = "#111827";
-    ctx.lineWidth = 2.2;
-    ctx.lineCap = "round";
-    ctx.lineJoin = "round";
-
-    let desenhando = false, ultimoX = 0, ultimoY = 0;
-
-    function posicao(e){
-      const rect = canvas.getBoundingClientRect();
-      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
-      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
-      return {
-        x: (clientX - rect.left) * (canvas.width / rect.width),
-        y: (clientY - rect.top) * (canvas.height / rect.height)
-      };
-    }
-    function iniciar(e){
-      desenhando = true;
-      canvas.dataset.hasSignature = "1";
-      const p = posicao(e);
-      ultimoX = p.x; ultimoY = p.y;
-      e.preventDefault();
-    }
-    function desenhar(e){
-      if(!desenhando) return;
-      const p = posicao(e);
-      ctx.beginPath();
-      ctx.moveTo(ultimoX, ultimoY);
-      ctx.lineTo(p.x, p.y);
-      ctx.stroke();
-      ultimoX = p.x; ultimoY = p.y;
-      e.preventDefault();
-    }
-    function parar(){ desenhando = false; }
-
-    canvas.addEventListener("mousedown", iniciar);
-    canvas.addEventListener("mousemove", desenhar);
-    window.addEventListener("mouseup", parar);
-    canvas.addEventListener("touchstart", iniciar, { passive: false });
-    canvas.addEventListener("touchmove", desenhar, { passive: false });
-    canvas.addEventListener("touchend", parar);
+    card.innerHTML = `
+      <div class="city-head">
+        <div class="city-name">${cityName}<span class="uf">${cfg.uf}</span></div>
+        <div class="stats">
+          <div class="stat highlight">
+            <span class="num">${businessDays}</span>
+            <span class="lbl">dias úteis</span>
+          </div>
+          <div class="stat">
+            <span class="num">${countedHolidays.length}</span>
+            <span class="lbl">feriados pagos</span>
+          </div>
+          <div class="stat">
+            <span class="num">${totalDays}</span>
+            <span class="lbl">dias no mês</span>
+          </div>
+        </div>
+      </div>
+      <div class="city-body">${rowsHtml}</div>
+    `;
+    container.appendChild(card);
   });
+
+  generateAviso(considerFacultativo);
 }
 
-function limparAssinatura(btn){
-  const canvas = btn.closest(".mini-calc").querySelector(".vt-assinatura-pad");
-  const ctx = canvas.getContext("2d");
-  ctx.fillStyle = "#ffffff";
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-  canvas.dataset.hasSignature = "";
+const STATE_ORDER = ["PR","RS","BA","MG","RJ","SP"];
+const CITY_DISPLAY_OVERRIDE = { "Rio de Janeiro": "Cidade RJ", "São Paulo": "Cidade SP" };
+
+function cityLabel(name){ return CITY_DISPLAY_OVERRIDE[name] || name; }
+
+function joinPortuguese(items){
+  if (items.length === 0) return "";
+  if (items.length === 1) return items[0];
+  return items.slice(0,-1).join(", ") + " e " + items[items.length-1];
 }
 
-function gerarReciboVT(btn){
-  const wrap = btn.closest(".mini-calc");
-  const nome = wrap.querySelector(".vt-nome").value.trim();
-  const cpf = wrap.querySelector(".vt-cpf").value.trim();
-  const mesStr = wrap.querySelector(".vt-mes").value;
-  const dias = parseInt(wrap.querySelector(".vt-dias").value, 10);
-  const valorDiario = parseValorMonetario(wrap.querySelector(".vt-valor-diario").value || "");
-  const cidade = wrap.querySelector(".vt-cidade").value.trim() || "Volta Redonda";
-  const dataReciboStr = wrap.querySelector(".vt-data-recibo").value;
-  const canvasAssinatura = wrap.querySelector(".vt-assinatura-pad");
-  const temAssinatura = canvasAssinatura && canvasAssinatura.dataset.hasSignature === "1";
+function generateAviso(considerFacultativo){
+  const year = state.currentYear, month = state.currentMonth;
+  const monthNameUpper = MONTH_NAMES[month].toUpperCase();
+  const prazo = document.getElementById('prazoInput').value;
 
-  let erroEl = wrap.querySelector(".calc-error");
-  if(erroEl) erroEl.remove();
-  function mostrarErro(msg){
-    const e = document.createElement("div");
-    e.className = "calc-error";
-    e.textContent = msg;
-    wrap.appendChild(e);
-  }
+  const nationalThisMonth = [];
+  NATIONAL_FIXED.forEach(md => {
+    if (md[0] === month+1) nationalThisMonth.push({date: fixedToDate(year, md), name: md[2]});
+  });
+  const mv = MOVABLE[year];
+  if (parseInt(mv.sextaSanta.split('-')[1],10) === month+1) nationalThisMonth.push({date: mv.sextaSanta, name:"Sexta-feira Santa"});
+  nationalThisMonth.sort((a,b)=>a.date.localeCompare(b.date));
 
-  if(!nome){ mostrarErro("Informe o nome completo do funcionário."); return; }
-  if(!cpf){ mostrarErro("Informe o CPF do funcionário."); return; }
-  if(!mesStr){ mostrarErro("Informe o mês de referência."); return; }
-  if(!dias || dias <= 0){ mostrarErro("Informe quantos dias úteis foram trabalhados."); return; }
-  if(!valorDiario || isNaN(valorDiario) || valorDiario <= 0){ mostrarErro("Informe o valor diário gasto com transporte."); return; }
-  if(!dataReciboStr){ mostrarErro("Informe a data do recibo."); return; }
-
-  const valorTotal = dias * valorDiario;
-  const [anoMes, mesNumStr] = mesStr.split("-");
-  const mesNome = MESES_PT[parseInt(mesNumStr, 10) - 1];
-  const valorExtenso = valorPorExtenso(valorTotal);
-  const dataFormatada = formatarDataPorExtenso(dataReciboStr);
-
-  if(!window.jspdf){
-    mostrarErro("Não foi possível carregar o gerador de PDF (verifique a conexão com a internet). Confira os valores calculados na mensagem abaixo.");
+  let lines = [];
+  lines.push("⚠️ AVISO! ⚠️");
+  if (nationalThisMonth.length){
+    const parts = nationalThisMonth.map(h => `${h.date.split('-')[2]}/${h.date.split('-')[1]} - ${h.name}`);
+    lines.push(`Feriados nacionais em ${MONTH_NAMES[month].toLowerCase()}: ${parts.join(", ")}`);
   } else {
-    const { jsPDF } = window.jspdf;
-    const doc = new jsPDF();
-    const pageWidth = doc.internal.pageSize.getWidth();
-    const margemDireita = 20;
-
-    // Logo + endereço, alinhados à direita (mesmo layout do modelo da Oxigenar)
-    const imgWidth = 55, imgHeight = 55/4.2027;
-    doc.addImage(LOGO_OXIGENAR_B64, "PNG", pageWidth - margemDireita - imgWidth, 15, imgWidth, imgHeight);
-
-    doc.setFontSize(9);
-    doc.setFont(undefined, "normal");
-    let yEndereco = 15 + imgHeight + 5;
-    doc.text("OXIGENAR EQUIPAMENTOS MEDICOS", pageWidth - margemDireita, yEndereco, { align: "right" });
-    doc.text("Rua 33 n. 154, sala 305 Vila Sta. Cecilia – VR", pageWidth - margemDireita, yEndereco + 5, { align: "right" });
-    doc.text("CNPJ: 09.247.597/0001-48", pageWidth - margemDireita, yEndereco + 10, { align: "right" });
-    doc.text("Telefone: (21) 32156068", pageWidth - margemDireita, yEndereco + 15, { align: "right" });
-
-    // Título
-    doc.setFontSize(13);
-    doc.setFont(undefined, "bold");
-    const tituloY = yEndereco + 35;
-    doc.text("RECIBO", pageWidth/2, tituloY, { align: "center" });
-    const tituloWidth = doc.getTextWidth("RECIBO");
-    doc.setLineWidth(0.4);
-    doc.line(pageWidth/2 - tituloWidth/2, tituloY + 1.2, pageWidth/2 + tituloWidth/2, tituloY + 1.2);
-
-    // Corpo do texto (parágrafo justificado)
-    doc.setFontSize(11);
-    doc.setFont(undefined, "normal");
-    const texto = `Eu, ${nome}, do CPF nº ${cpf}, declaro, para os devidos fins, ter recebido ` +
-      `${formatarMoeda(valorTotal)} (${valorExtenso}) da Oxigenar Equipamentos Médicos, inscrita no CNPJ: ` +
-      `09247597/0001-48, referente a transporte do mês de ${mesNome}.`;
-    const larguraTexto = pageWidth - 40;
-    const linhas = doc.splitTextToSize(texto, larguraTexto);
-    doc.text(linhas, 20, tituloY + 20, { align: "justify", maxWidth: larguraTexto });
-
-    // Data e assinatura
-    const yData = tituloY + 20 + (linhas.length * 6) + 25;
-    doc.text(`${cidade}, ${dataFormatada}.`, pageWidth/2, yData, { align: "center" });
-
-    const yLinhaAssinatura = yData + 40;
-    if(temAssinatura){
-      const assinaturaDataUrl = canvasAssinatura.toDataURL("image/png");
-      const imgAssW = 55, imgAssH = imgAssW * (canvasAssinatura.height / canvasAssinatura.width);
-      doc.addImage(assinaturaDataUrl, "PNG", 20, yLinhaAssinatura - imgAssH - 4, imgAssW, imgAssH);
-    }
-    doc.text("_____________________________________________", 20, yLinhaAssinatura);
-    doc.setFontSize(9);
-    doc.text(nome, 20, yLinhaAssinatura + 5);
-
-    const nomeArquivo = "Recibo_VT_" + nome.replace(/\s+/g, "_") + "_" + mesStr + ".pdf";
-    doc.save(nomeArquivo);
+    lines.push(`Não há feriados nacionais em ${MONTH_NAMES[month].toLowerCase()}.`);
   }
 
-  addBotBubble(`
-    <span class="tag">Vale-Transporte</span>
-    <h3>Recibo — ${nome}</h3>
-    <p>Oxigenar · CPF ${cpf} · Referente a transporte de <b>${mesNome}</b></p>
-    <ul>
-      <li>Dias úteis trabalhados: <b>${dias}</b></li>
-      <li>Valor diário gasto: <b>${formatarMoeda(valorDiario)}</b></li>
-    </ul>
-    <div class="note"><b>Valor total = ${formatarMoeda(valorTotal)}</b> (${valorExtenso})</div>
-    ${window.jspdf ? `<div class="note">O PDF do recibo foi baixado automaticamente, no modelo oficial da Oxigenar${temAssinatura ? ' — já com a assinatura incluída' : ''} — confira sua pasta de downloads.</div>` : ''}
-  `);
-}
-
-/* ========================= DETECÇÃO DE INTENÇÃO ========================= */
-const CONFUSION_PATTERNS = [
-  "nao entendi","não entendi","nao entendo","não entendo","nao ficou claro","não ficou claro",
-  "explica de outro jeito","explica diferente","de outra forma","mais simples","nao captei",
-  "não captei","confuso","complicado","nao saquei","não saquei","resume","resumindo",
-  "pode simplificar","fica dificil","fica difícil","nao entendi nada","não entendi nada"
-];
-const GREETING_PATTERNS = ["oi","ola","olá","bom dia","boa tarde","boa noite","opa","eae","e ai","e aí"];
-const THANKS_PATTERNS = ["obrigado","obrigada","valeu","vlw","top obrigado","ajudou","show"];
-const ONLY_THIS_PATTERNS = ["so isso","só isso","e so isso","é só isso","isso mesmo","so isso mesmo",
-  "só isso mesmo","é isso","e isso","era so isso","era só isso","nada mais","so isso ai","só isso aí"];
-
-/* Variações de resposta, pra soar mais natural e menos repetitivo */
-const GREETING_REPLIES = [
-  "Oi! Eu sou o Oxibot ADM 🤖 Pode perguntar sobre qualquer processo de faturamento, contratos ou movimentações no Sankhya.",
-  "Olá! Fico por aqui pra ajudar com os processos do Faturamento. Pode perguntar à vontade.",
-  "Oi, tudo bem? Me conta qual processo você precisa (locação, venda, transferência, bonificação...) que eu te explico o passo a passo."
-];
-const THANKS_REPLIES = [
-  "Disponha! Qualquer outra dúvida, é só chamar.",
-  "Fico feliz em ajudar! Se precisar de mais alguma coisa, estou por aqui.",
-  "Por nada! Sempre que precisar, é só perguntar."
-];
-const ONLY_THIS_REPLIES = [
-  "Sim, é isso mesmo! 😊 Posso ajudar com mais alguma coisa?",
-  "Isso aí, era só isso mesmo! Precisa de algo mais?",
-  "Exatamente! Se surgir outra dúvida, é só chamar."
-];
-
-function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
-
-function normalize(str){
-  return str.toLowerCase()
-    .normalize("NFD").replace(/[\u0300-\u036f]/g,"")
-    .replace(/[^a-z0-9\s]/g," ")
-    .replace(/\s+/g," ").trim();
-}
-function matchesAny(qNorm, list){
-  return list.some(p => qNorm.includes(normalize(p)));
-}
-function escapeHtml(str){
-  return str.replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-}
-
-/* ---- Distância de edição (Levenshtein), para tolerar erros de digitação ---- */
-function levenshtein(a, b){
-  if(a === b) return 0;
-  const al = a.length, bl = b.length;
-  if(al === 0) return bl;
-  if(bl === 0) return al;
-  let prev = Array.from({ length: bl + 1 }, (_, i) => i);
-  for(let i = 1; i <= al; i++){
-    const curr = [i];
-    for(let j = 1; j <= bl; j++){
-      const custo = a[i-1] === b[j-1] ? 0 : 1;
-      curr[j] = Math.min(curr[j-1] + 1, prev[j] + 1, prev[j-1] + custo);
-    }
-    prev = curr;
-  }
-  return prev[bl];
-}
-function limiteErroDigitacao(len){
-  if(len <= 3) return 0;
-  if(len <= 5) return 1;
-  if(len <= 9) return 2;
-  return 3;
-}
-function palavraAproximada(palavrasDaBusca, palavraAlvo){
-  const limite = limiteErroDigitacao(palavraAlvo.length);
-  for(const w of palavrasDaBusca){
-    if(Math.abs(w.length - palavraAlvo.length) <= limite && levenshtein(w, palavraAlvo) <= limite){
-      return true;
-    }
-  }
-  return false;
-}
-
-/* ---- Pontuação de cada entrada da base, com correção de digitação ----
-   exactScore: correspondências exatas (substring), pesam mais.
-   fuzzyScore: correspondências aproximadas (com erro de digitação), pesam menos. */
-/* Palavras muito comuns do português (artigos, pronomes, interrogativos) que nunca devem
-   contar ponto — senão qualquer frase com "qual", "como", "para" etc. bateria com algo */
-const STOPWORDS = new Set([
-  "qual","quais","como","onde","quando","porque","por","que","para","com","sem",
-  "uma","um","dos","das","este","esta","isso","aquilo","voce","você","tem","fazer",
-  "quero","preciso","favor","pode","poderia","sobre","desse","dessa","deste","desta",
-  "nao","não","sim","aqui","ali","meu","minha","seu","sua","muito","pouco","mais","menos"
-]);
-
-/* Palavras muito genéricas, que aparecem em vários processos diferentes — contam menos,
-   pra não fazer um processo "roubar" a resposta de outro só por compartilhar um termo comum */
-const PALAVRAS_GENERICAS = new Set([
-  "equipamento","equipamentos","cliente","processo","sistema","unidade","nota","venda","vendas",
-  "portal","tela","produto","produtos","contrato","servico","serviço","assistencia","assistência",
-  "empresa","valor","numero","número","forma","documento","documentos","pagamento"
-]);
-function pesoPalavra(w){ return PALAVRAS_GENERICAS.has(w) ? 0.4 : 1; }
-
-function scoreEntry(entry, queryNorm){
-  const queryWords = queryNorm.split(" ").filter(Boolean);
-  let exactScore = 0, fuzzyScore = 0;
-
-  // Bônus por frase-chave inteira encontrada (mantém peso maior para frases completas)
-  for(const kw of entry.keywords){
-    const kwNorm = normalize(kw);
-    if(kwNorm && queryNorm.includes(kwNorm)){
-      exactScore += kwNorm.split(" ").length * 3;
-    }
-  }
-
-  // Palavras relevantes únicas (evita contar a mesma palavra várias vezes só porque
-  // ela aparece repetida em diferentes frases-chave da mesma entrada, e ignora stopwords)
-  const palavrasRelevantes = new Set();
-  entry.keywords.forEach(kw => {
-    normalize(kw).split(" ").forEach(w => { if(w.length > 2 && !STOPWORDS.has(w)) palavrasRelevantes.add(w); });
-  });
-  normalize(entry.title).split(" ").forEach(w => { if(w.length > 3 && !STOPWORDS.has(w)) palavrasRelevantes.add(w); });
-
-  palavrasRelevantes.forEach(w => {
-    const peso = pesoPalavra(w);
-    if(queryNorm.includes(w)) exactScore += 1 * peso;
-    else if(palavraAproximada(queryWords, w)) fuzzyScore += 1 * peso;
+  const citiesByState = {};
+  Object.keys(CITY_CONFIG).forEach(cityName => {
+    const uf = CITY_CONFIG[cityName].uf;
+    if (!citiesByState[uf]) citiesByState[uf] = [];
+    citiesByState[uf].push(cityName);
   });
 
-  return { entry, exactScore, fuzzyScore, total: exactScore + fuzzyScore };
-}
+  STATE_ORDER.forEach(uf => {
+    const cities = citiesByState[uf];
+    if (!cities) return;
 
-/* Retorna a lista de candidatos ordenada por pontuação (do mais provável ao menos provável) */
-function findAnswer(query){
-  const qNorm = normalize(query);
-  return KNOWLEDGE_BASE
-    .map(entry => scoreEntry(entry, qNorm))
-    .filter(x => x.total >= 1)
-    .sort((a, b) => b.total - a.total);
-}
+    const perCity = cities.map(cityName => {
+      const allH = buildHolidaysForCity(cityName, year);
+      const monthH = allH.filter(h => {
+        const [y,m] = h.date.split('-');
+        return parseInt(y,10)===year && parseInt(m,10)===month+1;
+      });
+      const obligDates = new Set(monthH.filter(h => h.obrigatorio || (considerFacultativo && h.type==="facultativo")).map(h=>h.date));
+      const businessDays = computeBusinessDays(year, month, obligDates);
+      const extras = monthH.filter(h => (h.type==="estadual" || h.type==="municipal"));
+      return { cityName, businessDays, extras };
+    });
 
-/* ---- Explicação "de outro jeito", gerada a partir do próprio conteúdo (resumo + tópicos) ---- */
-function explicarDeOutroJeito(entry){
-  const temp = document.createElement("div");
-  temp.innerHTML = entry.html;
-  const paragrafos = [...temp.querySelectorAll("p")].map(p => p.textContent.trim()).filter(Boolean);
-  const itens = [...temp.querySelectorAll("li")].map(li => li.textContent.trim()).filter(Boolean);
-  const notas = [...temp.querySelectorAll(".note")].map(n => n.textContent.trim()).filter(Boolean);
+    const groups = {};
+    perCity.forEach(c => {
+      if (!groups[c.businessDays]) groups[c.businessDays] = [];
+      groups[c.businessDays].push(c);
+    });
 
-  const partes = [];
-  if(paragrafos[0]) partes.push(paragrafos[0]);
-  if(itens.length){
-    partes.push(itens.slice(0, 6).map(i => "• " + i).join("<br>"));
-  } else if(paragrafos.length > 1){
-    partes.push(paragrafos.slice(1, 3).join(" "));
-  }
-  if(notas[0]) partes.push("⚠️ " + notas[0]);
-  return partes.join("<br><br>") || entry.html;
-}
+    Object.keys(groups).sort((a,b)=>b-a).forEach(bd => {
+      const group = groups[bd];
+      const cityNames = group.map(c => cityLabel(c.cityName));
+      const suffix = cities.length > 1 ? ` (Inclui ${joinPortuguese(cityNames)})` : "";
+      lines.push(`➖ Estado ${uf} - no mês de ${monthNameUpper} teremos ${bd} dias úteis.${suffix}`);
 
-/* ========================= ESTADO ========================= */
-let lastEntry = null;
-const AVATAR_DATA = document.querySelector(".avatar-img").src;
-
-/* ========================= INTERFACE ========================= */
-const messagesEl = document.getElementById("messages");
-const formEl = document.getElementById("form");
-const inputEl = document.getElementById("input");
-const topicsInner = document.getElementById("topicsInner");
-const sidebar = document.getElementById("sidebar");
-const overlay = document.getElementById("overlay");
-const menuBtn = document.getElementById("menuBtn");
-
-menuBtn.addEventListener("click", ()=>{ sidebar.classList.add("open"); overlay.classList.add("show"); });
-overlay.addEventListener("click", ()=>{ sidebar.classList.remove("open"); overlay.classList.remove("show"); });
-
-function renderTopics(){
-  const categories = new Map();
-  KNOWLEDGE_BASE.forEach(entry=>{
-    const cat = entry.category || "Processos no Sankhya";
-    if(!categories.has(cat)) categories.set(cat, []);
-    categories.get(cat).push(entry);
-  });
-
-  categories.forEach((entries, cat)=>{
-    const h = document.createElement("h2");
-    h.textContent = cat;
-    topicsInner.appendChild(h);
-
-    entries.forEach(entry=>{
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "side-btn";
-      b.textContent = entry.title;
-      b.dataset.id = entry.id;
-      b.onclick = ()=>{ sidebar.classList.remove("open"); overlay.classList.remove("show"); ask(entry.title); };
-      topicsInner.appendChild(b);
+      const seenNotes = new Set();
+      group.forEach(c => {
+        c.extras.forEach(h => {
+          const key = h.date+h.name;
+          if (seenNotes.has(key)) return;
+          seenNotes.add(key);
+          const dateDisplay = `${h.date.split('-')[2]}/${h.date.split('-')[1]}`;
+          const label = h.type === "estadual" ? "Feriado Estadual" : "Feriado Municipal";
+          const cleanName = h.name.replace(/\s*—.*$/,"").replace(/\s*\((municipal|estadual)\)/gi,"");
+          const cityNote = cities.length > 1 ? ` — ${cityLabel(c.cityName)}` : "";
+          lines.push(`${label} - ${cleanName} (${dateDisplay})${cityNote}`);
+        });
+      });
     });
   });
-}
-renderTopics();
 
-function setActiveTopic(entryId){
-  document.querySelectorAll(".side-btn").forEach(btn=>{
-    btn.classList.toggle("active", btn.dataset.id === entryId);
+  lines.push(`Peço que enviem o recibo de VT, e VR (VR apenas para quem ainda não tem Sodexo) assinado no meu privado ${prazo} ✅`);
+  lines.push(`Conto com o apoio do de todos.`);
+
+  document.getElementById('avisoText').value = lines.join("\n");
+}
+
+function copyAviso(){
+  const textarea = document.getElementById('avisoText');
+  textarea.select();
+  navigator.clipboard.writeText(textarea.value).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = "Copiado ✓";
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = "Copiar aviso"; btn.classList.remove('copied'); }, 1800);
+  }).catch(() => {
+    document.execCommand('copy');
   });
 }
 
-function scrollDown(){ messagesEl.scrollTop = messagesEl.scrollHeight; }
-
-function timeNow(){
-  const d = new Date();
-  return d.getHours().toString().padStart(2,"0") + ":" + d.getMinutes().toString().padStart(2,"0");
-}
-
-function addUserMsg(text){
-  const row = document.createElement("div");
-  row.className = "row user";
-  row.innerHTML = `<div class="bubble-wrap">
-      <div class="bubble"></div>
-      <div class="timestamp">${timeNow()}</div>
-    </div>`;
-  row.querySelector(".bubble").textContent = text;
-  messagesEl.appendChild(row);
-  scrollDown();
-}
-
-function addBotBubble(innerHtml, kind){
-  const row = document.createElement("div");
-  row.className = "row " + (kind || "bot");
-  row.innerHTML = `<img class="mini-avatar" src="${AVATAR_DATA}" alt="Oxibot ADM">
-    <div class="bubble-wrap">
-      <div class="bubble">${innerHtml}</div>
-      <div class="timestamp">Oxibot ADM · ${timeNow()}</div>
-    </div>`;
-  messagesEl.appendChild(row);
-  initSignaturePads(row);
-  initSuggestButtons(row);
-  scrollDown();
-}
-
-function initSuggestButtons(container){
-  container.querySelectorAll(".suggest-btn").forEach(btn=>{
-    if(btn.dataset.bound) return;
-    btn.dataset.bound = "1";
-    btn.addEventListener("click", ()=>{
-      const entry = KNOWLEDGE_BASE.find(e => e.id === btn.dataset.id);
-      if(entry) ask(entry.title);
-    });
-  });
-}
-
-function greetingReply(){ addBotBubble(pick(GREETING_REPLIES)); }
-function thanksReply(){ addBotBubble(pick(THANKS_REPLIES)); }
-function onlyThisReply(){ addBotBubble(pick(ONLY_THIS_REPLIES)); }
-
-function confusionReply(){
-  if(lastEntry){
-    const content = explicarDeOutroJeito(lastEntry);
-    addBotBubble(`<span class="rephrase-tag">Explicando de outro jeito</span><br>${content}`);
-  } else {
-    addBotBubble("Sem problema! Me diz qual processo você quer entender (ex: locação, venda, transferência, bonificação) que eu explico com calma. Também dá pra abrir a lista de processos no menu ☰.");
-  }
-}
-
-function suggestOptions(candidatos, query){
-  const botoes = candidatos.map(c =>
-    `<button type="button" class="suggest-btn" data-id="${c.entry.id}">${escapeHtml(c.entry.title)}</button>`
-  ).join("");
-  addBotBubble(`Não encontrei uma resposta exata pra "<i>${escapeHtml(query)}</i>". Você quis dizer:<br><div class="suggest-list">${botoes}</div>`);
-}
-
-function missReply(query){
-  const row = document.createElement("div");
-  row.className = "row miss";
-  row.innerHTML = `<img class="mini-avatar" src="${AVATAR_DATA}" alt="Oxibot ADM">
-    <div class="bubble-wrap">
-      <div class="bubble">Hmm, ainda não sei responder essa pergunta. :(<br>
-        Peça a Polly para incluir na minha base de dados essa informação.</div>
-      <div class="timestamp">Oxibot ADM · ${timeNow()}</div>
-    </div>`;
-  messagesEl.appendChild(row);
-  scrollDown();
-}
-
-function showTyping(){
-  const row = document.createElement("div");
-  row.className = "row bot typing-row";
-  row.innerHTML = `<img class="mini-avatar" src="${AVATAR_DATA}" alt="Oxibot ADM">
-    <div class="bubble-wrap"><div class="bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></div></div>`;
-  messagesEl.appendChild(row);
-  scrollDown();
-  return row;
-}
-
-function ask(query){
-  if(!query.trim()) return;
-  addUserMsg(query);
-  inputEl.value = "";
-
-  const qNorm = normalize(query);
-  const typingRow = showTyping();
-
-  setTimeout(()=>{
-    typingRow.remove();
-    if(matchesAny(qNorm, GREETING_PATTERNS) && qNorm.split(" ").length <= 4){ greetingReply(); return; }
-    if(matchesAny(qNorm, THANKS_PATTERNS)){ thanksReply(); return; }
-    if(matchesAny(qNorm, ONLY_THIS_PATTERNS) && qNorm.split(" ").length <= 5){ onlyThisReply(); return; }
-    if(matchesAny(qNorm, CONFUSION_PATTERNS)){ confusionReply(); return; }
-
-    const candidatos = findAnswer(query);
-    if(candidatos.length === 0){ setActiveTopic(null); missReply(query); return; }
-
-    const top = candidatos[0];
-    const segundo = candidatos[1];
-    // Ambíguo: existe um segundo candidato com pontuação relativamente próxima da do primeiro
-    const ambiguo = segundo && segundo.total >= top.total * 0.6 && (top.total - segundo.total) <= 1;
-    // Confiante: só quando não há concorrente próximo e a pontuação é minimamente relevante
-    const confiante = !ambiguo && top.total >= 0.8;
-
-    if(confiante){
-      lastEntry = top.entry;
-      setActiveTopic(top.entry.id);
-      const avisoCorrecao = top.exactScore === 0
-        ? `<p class="fuzzy-note">Entendi como <b>"${escapeHtml(top.entry.title)}"</b> — se não for isso, me diga.</p>`
-        : "";
-      addBotBubble(avisoCorrecao + top.entry.html);
-    } else if(top.total >= 0.6){
-      setActiveTopic(null);
-      suggestOptions(candidatos.slice(0, 3), query);
-    } else {
-      setActiveTopic(null);
-      missReply(query);
-    }
-  }, 450);
-}
-
-formEl.addEventListener("submit", e=>{ e.preventDefault(); ask(inputEl.value); });
-
-greetingReply();
+render();
 </script>
 </body>
 </html>
