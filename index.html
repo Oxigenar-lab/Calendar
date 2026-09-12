@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calendário de Feriados por Loja — 2026/2027</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ink: #1B2420;
+    --paper: #F6F3EC;
+    --panel: #FFFFFF;
+    --teal: #1F4A44;
+    --teal-dark: #14332F;
+    --gold: #B8863B;
+    --sage: #7E9182;
+    --line: #DCD6C8;
+    --danger: #A6432F;
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    padding:32px 20px 80px;
+  }
+  .wrap{max-width:980px;margin:0 auto;}
+
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    flex-wrap:wrap;
+    gap:16px;
+    border-bottom:2px solid var(--teal);
+    padding-bottom:18px;
+    margin-bottom:20px;
+  }
+  .eyebrow{
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--sage);
+    font-weight:600;
+    margin-bottom:4px;
+  }
+  h1{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:30px;
+    margin:0;
+    color:var(--teal-dark);
+    line-height:1.1;
+  }
+  .month-nav{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:999px;
+    padding:6px 6px 6px 16px;
+  }
+  .month-nav button{
+    border:none;
+    background:var(--teal);
+    color:#fff;
+    width:30px;height:30px;
+    border-radius:50%;
+    cursor:pointer;
+    font-size:16px;
+    line-height:1;
+  }
+  .month-nav button:hover{background:var(--teal-dark);}
+  .month-label{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    font-size:16px;
+    min-width:150px;
+    text-align:center;
+  }
+
+  .toggle-bar{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:12px 16px;
+    margin-bottom:20px;
+    font-size:13px;
+    flex-wrap:wrap;
+  }
+  .toggle-bar input{width:16px;height:16px;}
+  .toggle-bar label{cursor:pointer;}
+  .toggle-bar .hint{color:var(--sage);font-size:12px;}
+
+  .notice{
+    background:#FBF3E3;
+    border:1px solid #E9D6A8;
+    border-radius:var(--radius);
+    padding:14px 18px;
+    font-size:13px;
+    color:#6b5220;
+    margin-bottom:20px;
+    line-height:1.55;
+  }
+  .notice b{color:var(--gold);}
+
+  .city-card{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:16px;
+    overflow:hidden;
+  }
+  .city-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 20px;
+    background:linear-gradient(90deg, var(--teal) 0%, var(--teal-dark) 100%);
+    color:#fff;
+    flex-wrap:wrap;
+    gap:10px;
+  }
+  .city-name{
+    font-family:'Fraunces',serif;
+    font-size:18px;
+    font-weight:600;
+  }
+  .city-name .uf{
+    font-family:'Inter';
+    font-size:12px;
+    font-weight:500;
+    opacity:.75;
+    margin-left:6px;
+  }
+  .stats{display:flex;gap:20px;}
+  .stat{text-align:right;}
+  .stat .num{
+    font-family:'Fraunces',serif;
+    font-size:21px;
+    font-weight:700;
+    display:block;
+    line-height:1.1;
+  }
+  .stat .lbl{
+    font-size:9.5px;
+    text-transform:uppercase;
+    letter-spacing:.07em;
+    opacity:.85;
+  }
+  .stat.highlight .num{color:var(--gold);}
+
+  .city-body{padding:12px 20px 16px;}
+  .holiday-row{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:8px 0;
+    border-bottom:1px solid var(--line);
+    font-size:13.5px;
+  }
+  .holiday-row:last-child{border-bottom:none;}
+  .holiday-row.facultativo{opacity:.62;}
+  .hdate{
+    font-weight:700;
+    min-width:120px;
+    color:var(--teal-dark);
+  }
+  .hdate .dow{
+    font-weight:500;
+    font-size:11px;
+    text-transform:capitalize;
+    color:var(--sage);
+    margin-left:4px;
+  }
+  .hdate .dow.sunday{
+    color:var(--danger);
+    font-weight:700;
+  }
+  .sunday-note{
+    font-size:10.5px;
+    color:var(--danger);
+    font-style:italic;
+    margin-left:6px;
+  }
+  .htag{
+    font-size:9.5px;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    padding:2px 7px;
+    border-radius:999px;
+    font-weight:700;
+    white-space:nowrap;
+  }
+  .htag.nacional{background:#E3DEC9;color:var(--teal-dark);}
+  .htag.estadual{background:#D9E6DD;color:var(--teal-dark);}
+  .htag.municipal{background:#F1E1C6;color:var(--gold);}
+  .htag.facultativo{background:#eee;color:#888;}
+  .hname{flex:1;}
+  .empty-holidays{
+    font-size:13px;color:var(--sage);font-style:italic;padding:6px 0;
+  }
+
+  footer{
+    text-align:center;
+    font-size:11.5px;
+    color:var(--sage);
+    margin-top:32px;
+    line-height:1.6;
+  }
+
+  .aviso-section{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:20px;
+    margin-top:28px;
+  }
+  .aviso-section h2{
+    font-family:'Fraunces',serif;
+    font-size:19px;
+    color:var(--teal-dark);
+    margin:0 0 4px;
+  }
+  .aviso-section .sub{
+    font-size:12.5px;
+    color:var(--sage);
+    margin-bottom:14px;
+  }
+  .aviso-controls{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
+    align-items:center;
+  }
+  .aviso-controls label{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--teal-dark);
+  }
+  .aviso-controls input[type="text"]{
+    font-family:'Inter';
+    font-size:13px;
+    padding:7px 10px;
+    border:1px solid var(--line);
+    border-radius:6px;
+    flex:1;
+    min-width:160px;
+  }
+  #avisoText{
+    width:100%;
+    min-height:260px;
+    font-family:'Inter',monospace;
+    font-size:13.5px;
+    line-height:1.55;
+    padding:14px;
+    border:1px solid var(--line);
+    border-radius:8px;
+    background:#FCFBF8;
+    color:var(--ink);
+    resize:vertical;
+    white-space:pre-wrap;
+  }
+  .btn-copy{
+    margin-top:10px;
+    font-family:'Inter';
+    font-size:13px;
+    font-weight:700;
+    padding:10px 20px;
+    border-radius:999px;
+    border:none;
+    background:var(--teal);
+    color:#fff;
+    cursor:pointer;
+  }
+  .btn-copy:hover{background:var(--teal-dark);}
+  .btn-copy.copied{background:var(--gold);}
+
+  .tab-nav{
+    display:flex;
+    gap:4px;
+    margin-bottom:22px;
+    border-bottom:2px solid var(--line);
+  }
+  .tab-btn{
+    font-family:'Inter';
+    font-size:13.5px;
+    font-weight:700;
+    padding:10px 20px;
+    border:none;
+    background:none;
+    color:var(--sage);
+    cursor:pointer;
+    border-bottom:3px solid transparent;
+    margin-bottom:-2px;
+  }
+  .tab-btn.active{
+    color:var(--teal-dark);
+    border-bottom-color:var(--gold);
+  }
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+
+  .source-group{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:14px;
+    padding:16px 20px;
+  }
+  .source-group h3{
+    font-family:'Fraunces',serif;
+    font-size:16px;
+    color:var(--teal-dark);
+    margin:0 0 4px;
+  }
+  .source-group .finding{
+    font-size:13px;
+    color:var(--ink);
+    margin-bottom:10px;
+    line-height:1.5;
+  }
+  .source-group ul{
+    margin:0;
+    padding-left:18px;
+  }
+  .source-group li{
+    font-size:12.5px;
+    margin-bottom:5px;
+    line-height:1.4;
+  }
+  .source-group a{
+    color:var(--teal);
+    text-decoration:none;
+  }
+  .source-group a:hover{text-decoration:underline;}
+  .source-tag{
+    display:inline-block;
+    font-size:9.5px;
+    text-transform:uppercase;
+    font-weight:700;
+    padding:1px 6px;
+    border-radius:999px;
+    background:#E3DEC9;
+    color:var(--teal-dark);
+    margin-right:6px;
+  }
+  .source-tag.oficial{background:#D9E6DD;}
+  .source-tag.pendente{background:#F1E1C6;color:var(--danger);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <div class="eyebrow">Vale-transporte · controle mensal · dados reais 2026/2027</div>
+      <h1>Feriados por Loja</h1>
+    </div>
+    <div class="month-nav">
+      <button onclick="changeMonth(-1)">‹</button>
+      <div class="month-label" id="monthLabel">—</div>
+      <button onclick="changeMonth(1)">›</button>
+    </div>
+  </header>
+
+  <div class="tab-nav">
+    <button class="tab-btn active" id="tabBtnCalendario" onclick="switchTab('calendario')">Calendário</button>
+    <button class="tab-btn" id="tabBtnFontes" onclick="switchTab('fontes')">Fontes da pesquisa</button>
+  </div>
+
+  <div class="tab-panel active" id="tabCalendario">
+
+  <div class="toggle-bar">
+    <input type="checkbox" id="considerFacultativo" onchange="render()">
+    <label for="considerFacultativo">Considerar Carnaval e Corpus Christi (quando "ponto facultativo") como feriado pago</label>
+    <span class="hint">Nas cidades sem lei própria, isso é decisão da empresa</span>
+  </div>
+
+  <div class="notice">
+    <b>Cobertura:</b> 2026 e 2027, feriados nacionais + estaduais + municipais pesquisados oficialmente para as 12 cidades. Itens marcados <b>"facultativo"</b> não são obrigatórios para o setor privado — contam ou não a critério da empresa (use o botão acima). A partir de 2028, ou se alguma prefeitura decretar algo novo, me avise para eu atualizar este arquivo.
+  </div>
+
+  <div id="citiesContainer"></div>
+
+  <div class="aviso-section">
+    <h2>Aviso para WhatsApp</h2>
+    <div class="sub">Gerado automaticamente a partir do mês selecionado acima. Edite o texto à vontade antes de copiar.</div>
+    <div class="aviso-controls">
+      <label>Prazo de envio (texto livre):</label>
+      <input type="text" id="prazoInput" value="até segunda-feira pela manhã (31/08)" oninput="render()">
+    </div>
+    <textarea id="avisoText" readonly></textarea>
+    <br>
+    <button class="btn-copy" id="copyBtn" onclick="copyAviso()">Copiar aviso</button>
+  </div>
+
+  </div>
+
+  <div class="tab-panel" id="tabFontes">
+    <div class="notice">
+      <b>Como usar esta aba:</b> cada bloco abaixo mostra o que foi confirmado e os links exatos consultados (pesquisa feita em agosto de 2026). Itens com a tag <span class="source-tag pendente">pendente</span> têm fontes divergentes entre si — indicados para confirmação direta com a prefeitura antes de tratar como certeza absoluta.
+    </div>
+
+    <div class="source-group">
+      <h3>Feriados nacionais (2026 e 2027)</h3>
+      <div class="finding">Datas fixas e móveis (Carnaval, Sexta-feira Santa, Corpus Christi) calculadas a partir da Páscoa e conferidas em múltiplas fontes independentes.</div>
+      <ul>
+        <li><a href="https://www.anbima.com.br/feriados/fer_nacionais/2026.asp" target="_blank">ANBIMA — Feriados nacionais 2026</a></li>
+        <li><a href="https://www.anbima.com.br/feriados/fer_nacionais/2027.asp" target="_blank">ANBIMA — Feriados nacionais 2027</a></li>
+        <li><a href="https://www.santander.com.br/blog/feriados-2026" target="_blank">Santander — Feriados 2026</a></li>
+        <li><a href="https://calendario2027brasil.com/" target="_blank">Calendário 2027 Brasil — cálculo da Páscoa/Carnaval/Corpus Christi</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Rio de Janeiro (estado) — Corpus Christi e Carnaval</h3>
+      <div class="finding">Lei estadual 11.002/2025 tornou o Corpus Christi feriado estadual a partir de 2026 (primeiro estado do Brasil a fazer isso). Lei 5.243/2008 já tornava a terça-feira de Carnaval feriado estadual.</div>
+      <ul>
+        <li><a href="https://www.alerj.rj.gov.br/Visualizar/Noticia/80212" target="_blank">ALERJ — aprovação da Lei 11.002/2025 (Corpus Christi)</a></li>
+        <li><a href="https://diariodorio.com/corpus-christi-sera-feriado-no-rio-de-janeiro-em-2026/" target="_blank">Diário do Rio de Janeiro — confirmação para 2026</a></li>
+        <li><a href="https://www.calendarr.com/brasil/feriados-no-rio-de-janeiro/" target="_blank">Calendarr — base legal (Lei 1271/1988 São Sebastião, Lei 5243/2008 Carnaval, Lei 5198/2008 São Jorge)</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Rio de Janeiro (cidade)</h3>
+      <div class="finding">Único feriado municipal: São Sebastião (20/01), padroeiro. Aniversário da cidade (1º de março) <b>não é feriado</b> — falta lei municipal regulamentando.</div>
+      <ul>
+        <li><a href="https://calendario.online/feriados-rio-de-janeiro-rj.html" target="_blank">Calendário Online — confirma que 1º de março não é feriado</a></li>
+        <li><a href="https://www.calendarr.com/brasil/feriados-no-rio-de-janeiro/" target="_blank">Calendarr — Lei 1271/1988 (São Sebastião)</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Niterói</h3>
+      <div class="finding">Dois feriados municipais: São João (24/06, padroeiro) e Aniversário de Niterói (22/11), pela Lei Municipal 2.142/2004.</div>
+      <ul>
+        <li><a href="https://consultaniteroi.siscam.com.br/Download.aspx?id=72043" target="_blank">Câmara de Niterói — texto de lei municipal</a></li>
+        <li><a href="https://www.queroferiado.com.br/feriados/rio-de-janeiro/niteroi" target="_blank">Quero Feriado — Niterói 2026</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Nova Iguaçu</h3>
+      <div class="finding">Feriado municipal: Santo Antônio (13/06), padroeiro do município.</div>
+      <ul>
+        <li><a href="https://www.sis.sindconir.org.br/feriados.php" target="_blank">Sindicato do Comércio de Nova Iguaçu — lista de feriados da região</a></li>
+        <li><a href="https://www.coren-rj.org.br/feriados-municipais-nova-iguacu-e-volta-redonda/" target="_blank">COREN-RJ — confirmação de fechamento em 13/06</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Volta Redonda</h3>
+      <div class="finding">Feriado municipal confirmado: Santo Antônio (13/06), Lei 5.484/2018. O "aniversário da cidade" (17/07) tem fontes divergentes — uma notícia recente (jul/2026) afirma que virou feriado oficial, mas um agregador de calendários afirma que falta lei específica. <span class="source-tag pendente">pendente</span> — recomendo confirmar direto com a Prefeitura de Volta Redonda ou o Sicomércio-VR antes de tratar 17/07 como feriado certo.</div>
+      <ul>
+        <li><a href="https://sapl.voltaredonda.rj.leg.br/norma/4025" target="_blank">Câmara de Volta Redonda — Lei 5.484/2018 (Santo Antônio)</a></li>
+        <li><a href="https://fatopaulista.com.br/feriado-volta-redonda-17-julho/" target="_blank">Notícia (jul/2026) — afirma que 17/07 é feriado oficial</a></li>
+        <li><a href="https://calendario.online/feriados-volta-redonda-rj.html" target="_blank">Calendário Online — afirma que 17/07 NÃO é feriado (sem lei)</a></li>
+        <li><a href="https://www.sicomerciovr.com.br/feriados/" target="_blank">Sicomércio-VR — calendário oficial do comércio local</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>São Paulo (estado e cidade)</h3>
+      <div class="finding">Estadual: 9 de julho, Revolução Constitucionalista de 1932 (Lei Estadual 9.497/1997). Municipal: 25 de janeiro, aniversário da cidade. Corpus Christi é feriado municipal por lei própria da capital paulista.</div>
+      <ul>
+        <li><a href="https://www.al.sp.gov.br/documentacao/estudos-e-manuais/feriado-9-julho/" target="_blank">Assembleia Legislativa de SP — Lei 9.497/1997</a></li>
+        <li><a href="https://www.cnnbrasil.com.br/nacional/sudeste/sp/por-que-9-de-julho-e-feriado-em-sp-entenda-data-comemorativa/" target="_blank">CNN Brasil — contexto histórico e legal</a></li>
+        <li><a href="https://www.nsctotal.com.br/cotidiano/quando-cai-corpus-christi-em-2027-feriado" target="_blank">NSC Total — confirma lei municipal de Corpus Christi em São Paulo capital</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Guarulhos</h3>
+      <div class="finding">Feriado municipal: 8 de dezembro — coincide o aniversário da cidade com o Dia de Nossa Senhora da Imaculada Conceição.</div>
+      <ul>
+        <li><a href="https://online.crcsp.org.br/portal/noticias/noticia.asp?c=10323" target="_blank">CRCSP (fonte: Folha de S.Paulo) — calendário de feriados municipais SP 2026</a></li>
+        <li><a href="https://istoedinheiro.com.br/por-que-8-de-dezembro-e-feriado-em-parte-do-brasil" target="_blank">IstoÉ Dinheiro — lista de capitais/cidades com feriado em 8/12</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Osasco</h3>
+      <div class="finding">Dois feriados municipais: Emancipação de Osasco (19/02) e Santo Antônio, padroeiro (13/06).</div>
+      <ul>
+        <li><a href="https://online.crcsp.org.br/portal/noticias/noticia.asp?c=10323" target="_blank">CRCSP (fonte: Folha de S.Paulo) — calendário de feriados municipais SP 2026</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>São Caetano do Sul</h3>
+      <div class="finding">Feriado municipal: aniversário da cidade em 28 de julho.</div>
+      <ul>
+        <li><a href="https://www.saocaetanodosul.sp.gov.br/feriados/5" target="_blank">Prefeitura de São Caetano do Sul — página oficial de decretos de feriados</a></li>
+        <li><a href="https://www.iferiados.com.br/feriados/2026/regionais/sp/sao-caetano-do-sul" target="_blank">iFeriados — calendário 2026</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Minas Gerais (estado) e Belo Horizonte</h3>
+      <div class="finding">MG não tem feriado estadual extra (Tiradentes já é a Data Magna). Belo Horizonte tem dois feriados municipais: Assunção de Nossa Senhora (15/08) e Imaculada Conceição (08/12), pela Lei Municipal 1.327/1967 — além de Corpus Christi por legislação municipal própria. <b>O aniversário da cidade (12/12) não é feriado</b> — foi intencionalmente mantido como dia útil desde 1967 para não ter duas folgas próximas ao dia 8.</div>
+      <ul>
+        <li><a href="https://www.agenciaminas.mg.gov.br/noticia/governo-de-minas-publica-calendario-de-feriados-e-pontos-facultativos-para-reparticoes-publicas-estaduais-em-2026" target="_blank">Agência Minas Gerais — calendário oficial 2026</a></li>
+        <li><a href="https://blog.feriados.com.br/belo-horizonte-decreto-dos-feriados-municipais/" target="_blank">Feriados.com.br — Lei Municipal 1.327/1967</a></li>
+        <li><a href="https://www.buritisjuntos.com.br/dicas-e-noticias/belo-horizonte/lazer/feriado-em-bh" target="_blank">Buritis Juntos — explica por que 12/12 não é feriado</a></li>
+        <li><a href="https://moonbh.com.br/bh-news/2026/05/26/belo-horizonte-calendario-feriados-2026/" target="_blank">Moon BH — confirma Corpus Christi como feriado municipal em BH</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Juiz de Fora</h3>
+      <div class="finding">Feriado municipal: Santo Antônio (13/06), padroeiro. O aniversário da cidade (31/05) <b>não é feriado</b>.</div>
+      <ul>
+        <li><a href="https://calendario.online/feriados-juiz-de-fora-mg.html" target="_blank">Calendário Online — confirma que 31/05 não é feriado</a></li>
+        <li><a href="https://feriados.site/mg/juiz-de-fora/" target="_blank">Feriados.site — calendário detalhado 2026</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Rio Grande do Sul (estado) e Porto Alegre</h3>
+      <div class="finding">Estadual: 20 de setembro, Data Magna / Dia do Gaúcho (Lei 2.072/1953). Municipal Porto Alegre: N. Sra. dos Navegantes e Iemanjá (02/02) e Corpus Christi — ambos confirmados pelo decreto estadual anual. <b>O aniversário de Porto Alegre não é feriado</b> (confirmado pela própria Prefeitura).</div>
+      <ul>
+        <li><a href="https://www.diariooficial.rs.gov.br/materia?id=939277" target="_blank">Diário Oficial do RS — decreto estadual com feriados municipais de Porto Alegre</a></li>
+        <li><a href="https://prefeitura.poa.br/gcs/noticias/aniversario-de-porto-alegre-nao-e-feriado-municipal" target="_blank">Prefeitura de Porto Alegre — nota oficial "aniversário não é feriado"</a></li>
+        <li><a href="https://leisestaduais.com.br/rs/lei-ordinaria-n-2072-1953-rio-grande-do-sul-declara-feriado-estadual-o-dia-20-de-setembro" target="_blank">Lei Estadual 2.072/1953 (Dia do Gaúcho)</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Paraná (estado) e Curitiba</h3>
+      <div class="finding">PR não tem feriado civil estadual — a Lei 4.658/1962 (19/12) foi revogada em 2014, virando só ponto facultativo do serviço público, sem efeito no setor privado. Curitiba tem um feriado municipal: Nossa Senhora da Luz dos Pinhais, padroeira (08/09) — o aniversário da cidade (29/03) <b>não é feriado</b>.</div>
+      <ul>
+        <li><a href="https://www.assembleia.pr.leg.br/comunicacao/noticias/atualizando-projeto-que-define-que-o-dia-19-de-dezembro-nao-e-feriado-civil-ja-foi-convertido-em-lei" target="_blank">Assembleia Legislativa do PR — revogação do feriado de 19/12</a></li>
+        <li><a href="https://www.gazetadopovo.com.br/parana/aniversario-de-curitiba-nao-e-feriado-cidade-nao-e-unica-a-ignorar-data-de-fundacao/" target="_blank">Gazeta do Povo — por que o aniversário de Curitiba não é feriado</a></li>
+        <li><a href="https://diariodefoz.com/porque-o-aniversario-nao-e-feriado-em-curitiba/" target="_blank">Diário de Foz — base legal dos 4 feriados de Curitiba (padroeira, Corpus Christi, Sexta-feira Santa)</a></li>
+      </ul>
+    </div>
+
+    <div class="source-group">
+      <h3><span class="source-tag oficial">oficial</span>Bahia (estado) e Salvador</h3>
+      <div class="finding">Estadual: 2 de julho, Independência da Bahia (Lei Federal 9.093/1995, que autoriza cada estado a fixar sua Data Magna). Municipal Salvador: São João (24/06) e N. Sra. da Conceição da Praia (08/12), padroeira, pela Lei Municipal 1.997/1967 — que também inclui Corpus Christi.</div>
+      <ul>
+        <li><a href="https://www.contabeis.com.br/forum/departamento-pessoal-e-rh/74824/feriado-de-2-de-julho-bahia/" target="_blank">Fórum Contábeis — base legal completa (nacional/estadual/municipal Salvador)</a></li>
+        <li><a href="https://feriados.site/ba/salvador/" target="_blank">Feriados.site — calendário detalhado com Lei Municipal 1.997/1967</a></li>
+        <li><a href="https://www.prefeituradesalvador.org/feriados-em-salvador-ba-2026-veja-data-e-dia-da-semana-de-todos/" target="_blank">Prefeitura de Salvador — calendário 2026</a></li>
+      </ul>
+    </div>
+
+  </div>
+
+  <footer>
+    Sábado conta como dia útil · Domingos não contam · Feriados obrigatórios não contam<br>
+    Pesquisa realizada em agosto de 2026 — consulte a aba "Fontes da pesquisa" para todos os links
+  </footer>
+</div>
+
+<script>
+function switchTab(tab){
+  document.getElementById('tabCalendario').classList.toggle('active', tab==='calendario');
+  document.getElementById('tabFontes').classList.toggle('active', tab==='fontes');
+  document.getElementById('tabBtnCalendario').classList.toggle('active', tab==='calendario');
+  document.getElementById('tabBtnFontes').classList.toggle('active', tab==='fontes');
+}
+const MONTH_NAMES = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+
+let state = { currentYear: 2026, currentMonth: 7 };
+
+const NATIONAL_FIXED = [
+  [1,1,"Confraternização Universal"],
+  [4,21,"Tiradentes"],
+  [5,1,"Dia do Trabalho"],
+  [9,7,"Independência do Brasil"],
+  [10,12,"Nossa Senhora Aparecida"],
+  [11,2,"Finados"],
+  [11,15,"Proclamação da República"],
+  [11,20,"Consciência Negra"],
+  [12,25,"Natal"]
+];
+
+const MOVABLE = {
+  2026: { sextaSanta:"2026-04-03", carnavalSeg:"2026-02-16", carnavalTer:"2026-02-17", corpusChristi:"2026-06-04" },
+  2027: { sextaSanta:"2027-03-26", carnavalSeg:"2027-02-08", carnavalTer:"2027-02-09", corpusChristi:"2027-05-27" }
+};
+
+const STATE_CONFIG = {
+  RJ: {
+    fixed: [[4,23,"Dia de São Jorge (estadual)"]],
+    carnavalTerObrigatorio: true,
+    corpusChristiObrigatorio: true
+  },
+  SP: { fixed: [[7,9,"Revolução Constitucionalista de 1932 (estadual)"]] },
+  MG: { fixed: [] },
+  RS: { fixed: [[9,20,"Data Magna do RS / Dia do Gaúcho (estadual)"]] },
+  PR: { fixed: [] },
+  BA: { fixed: [[7,2,"Independência da Bahia (estadual)"]] }
+};
+
+const CITY_CONFIG = {
+  "Rio de Janeiro":      { uf:"RJ", state:"RJ", fixed:[[1,20,"São Sebastião, padroeiro (municipal)"]] },
+  "Niterói":             { uf:"RJ", state:"RJ", fixed:[[6,24,"São João, padroeiro (municipal)"],[11,22,"Aniversário de Niterói (municipal)"]] },
+  "Nova Iguaçu":         { uf:"RJ", state:"RJ", fixed:[[6,13,"Santo Antônio, padroeiro (municipal)"]] },
+  "Volta Redonda":       { uf:"RJ", state:"RJ", fixed:[[6,13,"Santo Antônio, padroeiro (municipal)"]], unconfirmed:[[7,17,"Aniversário de Volta Redonda — fontes divergem se é feriado oficial; confirmar com a prefeitura"]] },
+  "São Paulo":           { uf:"SP", state:"SP", fixed:[[1,25,"Aniversário de São Paulo (municipal)"]], corpusChristiObrigatorio:true },
+  "Guarulhos":           { uf:"SP", state:"SP", fixed:[[12,8,"Aniversário de Guarulhos / N. Sra. da Conceição (municipal)"]] },
+  "Osasco":              { uf:"SP", state:"SP", fixed:[[2,19,"Emancipação de Osasco (municipal)"],[6,13,"Santo Antônio, padroeiro (municipal)"]] },
+  "São Caetano do Sul":  { uf:"SP", state:"SP", fixed:[[7,28,"Aniversário de São Caetano do Sul (municipal)"]] },
+  "Belo Horizonte":      { uf:"MG", state:"MG", fixed:[[8,15,"Assunção de Nossa Senhora (municipal)"],[12,8,"Imaculada Conceição (municipal)"]], corpusChristiObrigatorio:true },
+  "Juiz de Fora":        { uf:"MG", state:"MG", fixed:[[6,13,"Santo Antônio, padroeiro (municipal)"]] },
+  "Porto Alegre":        { uf:"RS", state:"RS", fixed:[[2,2,"N. Sra. dos Navegantes / Iemanjá (municipal)"]], corpusChristiObrigatorio:true },
+  "Curitiba":            { uf:"PR", state:"PR", fixed:[[9,8,"N. Sra. da Luz dos Pinhais, padroeira (municipal)"]], corpusChristiObrigatorio:true },
+  "Salvador":            { uf:"BA", state:"BA", fixed:[[6,24,"São João (municipal)"],[12,8,"N. Sra. da Conceição da Praia, padroeira (municipal)"]], corpusChristiObrigatorio:true }
+};
+
+const DOW_NAMES = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
+
+function pad(n){ return n.toString().padStart(2,'0'); }
+function fixedToDate(year, monthDay){ return `${year}-${pad(monthDay[0])}-${pad(monthDay[1])}`; }
+function dowOf(isoDate){
+  const [y,m,d] = isoDate.split('-').map(Number);
+  return new Date(y, m-1, d).getDay();
+}
+
+function buildHolidaysForCity(cityName, year){
+  const cfg = CITY_CONFIG[cityName];
+  const stateCfg = STATE_CONFIG[cfg.state];
+  const mv = MOVABLE[year];
+  let list = [];
+
+  NATIONAL_FIXED.forEach(md => list.push({date: fixedToDate(year, md), name: md[2], type:"nacional", obrigatorio:true}));
+  list.push({date: mv.sextaSanta, name:"Sexta-feira Santa", type:"nacional", obrigatorio:true});
+
+  const carnavalTerObrig = !!stateCfg.carnavalTerObrigatorio;
+  list.push({date: mv.carnavalSeg, name:"Carnaval (segunda-feira)", type:"facultativo", obrigatorio:false});
+  list.push({date: mv.carnavalTer, name:"Carnaval (terça-feira)"+(carnavalTerObrig?" — feriado estadual no RJ":""), type: carnavalTerObrig ? "estadual" : "facultativo", obrigatorio: carnavalTerObrig});
+
+  const ccObrig = !!stateCfg.corpusChristiObrigatorio || !!cfg.corpusChristiObrigatorio;
+  let ccLabel = "Corpus Christi";
+  if (stateCfg.corpusChristiObrigatorio) ccLabel += " — feriado estadual no RJ";
+  else if (cfg.corpusChristiObrigatorio) ccLabel += " — feriado municipal";
+  list.push({date: mv.corpusChristi, name: ccLabel, type: ccObrig ? (stateCfg.corpusChristiObrigatorio ? "estadual":"municipal") : "facultativo", obrigatorio: ccObrig});
+
+  stateCfg.fixed.forEach(md => list.push({date: fixedToDate(year, md), name: md[2], type:"estadual", obrigatorio:true}));
+  cfg.fixed.forEach(md => list.push({date: fixedToDate(year, md), name: md[2], type:"municipal", obrigatorio:true}));
+  if (cfg.unconfirmed) cfg.unconfirmed.forEach(md => list.push({date: fixedToDate(year, md), name: md[2], type:"facultativo", obrigatorio:false}));
+
+  return list.sort((a,b)=>a.date.localeCompare(b.date));
+}
+
+function daysInMonth(year, month){ return new Date(year, month+1, 0).getDate(); }
+
+function computeBusinessDays(year, month, obligDatesSet){
+  const total = daysInMonth(year, month);
+  let count = 0;
+  for(let d=1; d<=total; d++){
+    const dt = new Date(year, month, d);
+    const dow = dt.getDay();
+    const iso = `${year}-${pad(month+1)}-${pad(d)}`;
+    if(dow === 0) continue;
+    if(obligDatesSet.has(iso)) continue;
+    count++;
+  }
+  return count;
+}
+
+function changeMonth(delta){
+  state.currentMonth += delta;
+  if(state.currentMonth < 0){ state.currentMonth = 11; state.currentYear--; }
+  if(state.currentMonth > 11){ state.currentMonth = 0; state.currentYear++; }
+  if(state.currentYear < 2026) { state.currentYear = 2026; state.currentMonth = 0; }
+  if(state.currentYear > 2027) { state.currentYear = 2027; state.currentMonth = 11; }
+  render();
+}
+
+function render(){
+  document.getElementById('monthLabel').textContent = `${MONTH_NAMES[state.currentMonth]} ${state.currentYear}`;
+  const considerFacultativo = document.getElementById('considerFacultativo').checked;
+  const container = document.getElementById('citiesContainer');
+  container.innerHTML = '';
+
+  Object.keys(CITY_CONFIG).forEach(cityName => {
+    const cfg = CITY_CONFIG[cityName];
+    const allHolidays = buildHolidaysForCity(cityName, state.currentYear);
+    const monthHolidays = allHolidays.filter(h => {
+      const [y,m] = h.date.split('-');
+      return parseInt(y,10) === state.currentYear && parseInt(m,10) === state.currentMonth+1;
+    });
+
+    const obligDates = new Set(
+      monthHolidays.filter(h => h.obrigatorio || (considerFacultativo && h.type==="facultativo")).map(h=>h.date)
+    );
+    const businessDays = computeBusinessDays(state.currentYear, state.currentMonth, obligDates);
+    const totalDays = daysInMonth(state.currentYear, state.currentMonth);
+    const countedHolidays = monthHolidays.filter(h => h.obrigatorio || (considerFacultativo && h.type==="facultativo"));
+
+    const card = document.createElement('div');
+    card.className = 'city-card';
+
+    const rowsHtml = monthHolidays.length
+      ? monthHolidays.map(h => {
+          const counted = h.obrigatorio || (considerFacultativo && h.type==="facultativo");
+          const dateDisplay = h.date.split('-').reverse().slice(0,2).join('/');
+          const dow = dowOf(h.date);
+          const dowName = DOW_NAMES[dow];
+          const isSunday = dow === 0;
+          return `<div class="holiday-row ${counted?'':'facultativo'}">
+            <span class="hdate">${dateDisplay}<span class="dow ${isSunday?'sunday':''}">${dowName}</span></span>
+            <span class="htag ${h.type}">${h.type}</span>
+            <span class="hname">${h.name}${isSunday?'<span class="sunday-note">— cai no domingo, não precisa descontar</span>':''}</span>
+          </div>`;
+        }).join('')
+      : `<div class="empty-holidays">Nenhum feriado neste mês.</div>`;
+
+    card.innerHTML = `
+      <div class="city-head">
+        <div class="city-name">${cityName}<span class="uf">${cfg.uf}</span></div>
+        <div class="stats">
+          <div class="stat highlight">
+            <span class="num">${businessDays}</span>
+            <span class="lbl">dias úteis</span>
+          </div>
+          <div class="stat">
+            <span class="num">${countedHolidays.length}</span>
+            <span class="lbl">feriados pagos</span>
+          </div>
+          <div class="stat">
+            <span class="num">${totalDays}</span>
+            <span class="lbl">dias no mês</span>
+          </div>
+        </div>
+      </div>
+      <div class="city-body">${rowsHtml}</div>
+    `;
+    container.appendChild(card);
+  });
+
+  generateAviso(considerFacultativo);
+}
+
+const STATE_ORDER = ["PR","RS","BA","MG","RJ","SP"];
+const CITY_DISPLAY_OVERRIDE = { "Rio de Janeiro": "Cidade RJ", "São Paulo": "Cidade SP" };
+
+function cityLabel(name){ return CITY_DISPLAY_OVERRIDE[name] || name; }
+
+function joinPortuguese(items){
+  if (items.length === 0) return "";
+  if (items.length === 1) return items[0];
+  return items.slice(0,-1).join(", ") + " e " + items[items.length-1];
+}
+
+function generateAviso(considerFacultativo){
+  const year = state.currentYear, month = state.currentMonth;
+  const monthNameUpper = MONTH_NAMES[month].toUpperCase();
+  const prazo = document.getElementById('prazoInput').value;
+
+  const nationalThisMonth = [];
+  NATIONAL_FIXED.forEach(md => {
+    if (md[0] === month+1) nationalThisMonth.push({date: fixedToDate(year, md), name: md[2]});
+  });
+  const mv = MOVABLE[year];
+  if (parseInt(mv.sextaSanta.split('-')[1],10) === month+1) nationalThisMonth.push({date: mv.sextaSanta, name:"Sexta-feira Santa"});
+  nationalThisMonth.sort((a,b)=>a.date.localeCompare(b.date));
+
+  let lines = [];
+  lines.push("⚠️ AVISO! ⚠️");
+  if (nationalThisMonth.length){
+    const parts = nationalThisMonth.map(h => `${h.date.split('-')[2]}/${h.date.split('-')[1]} - ${h.name}`);
+    lines.push(`Feriados nacionais em ${MONTH_NAMES[month].toLowerCase()}: ${parts.join(", ")}`);
+  } else {
+    lines.push(`Não há feriados nacionais em ${MONTH_NAMES[month].toLowerCase()}.`);
+  }
+
+  const citiesByState = {};
+  Object.keys(CITY_CONFIG).forEach(cityName => {
+    const uf = CITY_CONFIG[cityName].uf;
+    if (!citiesByState[uf]) citiesByState[uf] = [];
+    citiesByState[uf].push(cityName);
+  });
+
+  STATE_ORDER.forEach(uf => {
+    const cities = citiesByState[uf];
+    if (!cities) return;
+
+    const perCity = cities.map(cityName => {
+      const allH = buildHolidaysForCity(cityName, year);
+      const monthH = allH.filter(h => {
+        const [y,m] = h.date.split('-');
+        return parseInt(y,10)===year && parseInt(m,10)===month+1;
+      });
+      const obligDates = new Set(monthH.filter(h => h.obrigatorio || (considerFacultativo && h.type==="facultativo")).map(h=>h.date));
+      const businessDays = computeBusinessDays(year, month, obligDates);
+      const extras = monthH.filter(h => (h.type==="estadual" || h.type==="municipal"));
+      return { cityName, businessDays, extras };
+    });
+
+    const groups = {};
+    perCity.forEach(c => {
+      if (!groups[c.businessDays]) groups[c.businessDays] = [];
+      groups[c.businessDays].push(c);
+    });
+
+    Object.keys(groups).sort((a,b)=>b-a).forEach(bd => {
+      const group = groups[bd];
+      const cityNames = group.map(c => cityLabel(c.cityName));
+      const suffix = cities.length > 1 ? ` (Inclui ${joinPortuguese(cityNames)})` : "";
+      lines.push(`➖ Estado ${uf} - no mês de ${monthNameUpper} teremos ${bd} dias úteis.${suffix}`);
+
+      const seenNotes = new Set();
+      group.forEach(c => {
+        c.extras.forEach(h => {
+          const key = h.date+h.name;
+          if (seenNotes.has(key)) return;
+          seenNotes.add(key);
+          const dateDisplay = `${h.date.split('-')[2]}/${h.date.split('-')[1]}`;
+          const label = h.type === "estadual" ? "Feriado Estadual" : "Feriado Municipal";
+          const cleanName = h.name.replace(/\s*—.*$/,"").replace(/\s*\((municipal|estadual)\)/gi,"");
+          const cityNote = cities.length > 1 ? ` — ${cityLabel(c.cityName)}` : "";
+          lines.push(`${label} - ${cleanName} (${dateDisplay})${cityNote}`);
+        });
+      });
+    });
+  });
+
+  lines.push(`Peço que enviem o recibo de VT, e VR (VR apenas para quem ainda não tem Sodexo) assinado no meu privado ${prazo} ✅`);
+  lines.push(`Conto com o apoio do de todos.`);
+
+  document.getElementById('avisoText').value = lines.join("\n");
+}
+
+function copyAviso(){
+  const textarea = document.getElementById('avisoText');
+  textarea.select();
+  navigator.clipboard.writeText(textarea.value).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.textContent = "Copiado ✓";
+    btn.classList.add('copied');
+    setTimeout(() => { btn.textContent = "Copiar aviso"; btn.classList.remove('copied'); }, 1800);
+  }).catch(() => {
+    document.execCommand('copy');
+  });
+}
+
+render();
+</script>
+</body>
+</html>
