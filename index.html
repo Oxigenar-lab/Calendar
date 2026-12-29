@@ -557,7 +557,7 @@
   </div>
 
   <footer>
-    Sábado conta como dia útil · Domingos não contam · Feriados obrigatórios não contam<br>
+    Dias úteis de segunda a sexta · Sábados e domingos não contam · Feriados obrigatórios não contam<br>
     Pesquisa realizada em agosto de 2026 — consulte a aba "Fontes da pesquisa" para todos os links
   </footer>
 </div>
@@ -663,7 +663,7 @@ function computeBusinessDays(year, month, obligDatesSet){
     const dt = new Date(year, month, d);
     const dow = dt.getDay();
     const iso = `${year}-${pad(month+1)}-${pad(d)}`;
-    if(dow === 0) continue;
+    if(dow === 0 || dow === 6) continue; // semana de 5 dias úteis (segunda a sexta)
     if(obligDatesSet.has(iso)) continue;
     count++;
   }
@@ -709,11 +709,11 @@ function render(){
           const dateDisplay = h.date.split('-').reverse().slice(0,2).join('/');
           const dow = dowOf(h.date);
           const dowName = DOW_NAMES[dow];
-          const isSunday = dow === 0;
+          const isWeekend = dow === 0 || dow === 6;
           return `<div class="holiday-row ${counted?'':'facultativo'}">
-            <span class="hdate">${dateDisplay}<span class="dow ${isSunday?'sunday':''}">${dowName}</span></span>
+            <span class="hdate">${dateDisplay}<span class="dow ${isWeekend?'sunday':''}">${dowName}</span></span>
             <span class="htag ${h.type}">${h.type}</span>
-            <span class="hname">${h.name}${isSunday?'<span class="sunday-note">— cai no domingo, não precisa descontar</span>':''}</span>
+            <span class="hname">${h.name}${isWeekend?`<span class="sunday-note">— cai no ${dowName}, não precisa descontar</span>`:''}</span>
           </div>`;
         }).join('')
       : `<div class="empty-holidays">Nenhum feriado neste mês.</div>`;
@@ -829,7 +829,7 @@ function generateAviso(considerFacultativo){
   });
 
   lines.push(`Peço que enviem o recibo de VT, e VR (VR apenas para quem ainda não tem Sodexo) assinado no meu privado ${prazo} ✅`);
-  lines.push(`Conto com o apoio do de todos.`);
+  lines.push(`Conto com o apoio de todos.`);
 
   document.getElementById('avisoText').value = lines.join("\n");
 }
